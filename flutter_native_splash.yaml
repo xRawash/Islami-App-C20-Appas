@@ -1,11 +1,11 @@
 flutter_native_splash:
-
-  color: "#202020"
-  image:  assets/images/splash.png
-  branding: assets/images/branding_image.png
-  branding_bottom_padding: 24
+  color: "#343431"
+  image: assets/images/islami_splash.png
+  branding: assets/images/islami_branding.png
+  branding_mode: bottom
+  branding_bottom_padding: 48
   android_12:
-    color: "#202020"
-    image: assets/images/android12splash.png
-    branding: assets/images/branding_image.png
-    branding_bottom_padding: 24
+    color: "#343431"
+    image: assets/images/islami_splash_a12.png
+    branding: assets/images/islami_branding_a12.png
+  fullscreen: true

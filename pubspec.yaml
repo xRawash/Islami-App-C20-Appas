@@ -41,12 +41,13 @@ dependencies:
   geolocator: ^13.0.2
   audioplayers: ^6.8.1
   flutter_screenutil_plus: ^2.0.0
+  flutter_native_splash: ^2.4.8
+  flutter_launcher_icons: ^0.14.4
 
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_launcher_icons: ^0.14.4
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
   # activated in the `analysis_options.yaml` file located at the root of your
@@ -103,5 +104,8 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: assets/icon/icon.png
+  image_path: assets/icon/islami_app_icon.png
+  adaptive_icon_background: "#1E1E1B"
+  adaptive_icon_foreground: assets/icon/islami_app_icon_foreground.png
+  adaptive_icon_monochrome: assets/icon/islami_app_icon_monochrome.png
   remove_alpha_ios: true
