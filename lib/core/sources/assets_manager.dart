@@ -28,6 +28,9 @@ class ImageAssets {
   static const String quranPrayers = "${base}quranPrayers.png";
   static const String prophetsAzkar = "${base}prophetsAzkar.png";
   static const String tsabeeh = "${base}tsabeeh.png";
+  static const String radiBg = "${base}radio_bg.png";
+  static const String audioOff = "${base}audio_off.png";
+  static const String audioOn = "${base}audio_on.png";
 }
 
 class IconAssets {
