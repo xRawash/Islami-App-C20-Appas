@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:quran_app_abbas/core/sources/assets_manager.dart';
 import 'package:quran_app_abbas/core/sources/colors_manager.dart';
 import 'package:quran_app_abbas/models/sura_model.dart';
@@ -64,12 +65,12 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
           ),
           child: IntrinsicHeight(
             child: Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: context.edgeInsets(all: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
+                    padding: context.edgeInsets(vertical: 8),
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
@@ -82,29 +83,29 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
                         ),
                         Text(
                           sura.suraNameAr,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: ColorsManager.gold,
-                            fontSize: 26,
+                            fontSize: context.sp(26),
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  context.verticalSpace(16),
                   isLoading
-                      ? const SizedBox(
-                          height: 300,
-                          child: Center(
+                      ? SizedBox(
+                          height: context.h(300),
+                          child: const Center(
                             child: CircularProgressIndicator(
                               color: ColorsManager.gold,
                             ),
                           ),
                         )
                       : Container(
-                          padding: const EdgeInsets.all(20.0),
+                          padding: context.edgeInsets(all: 20),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: context.borderRadius(all: 20),
                             border: Border.all(
                               color: ColorsManager.gold,
                               width: 2,
@@ -115,16 +116,16 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
                             combinedVerses,
                             textAlign: TextAlign.center,
                             textDirection: TextDirection.rtl,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: ColorsManager.gold,
-                              fontSize: 22,
+                              fontSize: context.sp(22),
                               height: 1.8,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
                   const Spacer(),
-                  const SizedBox(height: 16),
+                  context.verticalSpace(16),
                   Image.asset(
                     ImageAssets.imgBottomDecoration,
                     fit: BoxFit.cover,

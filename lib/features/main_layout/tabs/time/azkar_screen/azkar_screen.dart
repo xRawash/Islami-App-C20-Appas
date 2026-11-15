@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:quran_app_abbas/core/sources/assets_manager.dart';
 import 'package:quran_app_abbas/core/sources/colors_manager.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/time/azkar_screen/load_azkar/load_azkar.dart';
@@ -69,7 +70,7 @@ class _AzkarScreenState extends State<AzkarScreen> {
                   ),
                 )
               : ListView.builder(
-                  padding: const EdgeInsets.all(12),
+                  padding: context.edgeInsets(all: 12),
                   itemCount: azkarList.length,
                   itemBuilder: (context, index) {
                     final item = azkarList[index];
@@ -77,16 +78,16 @@ class _AzkarScreenState extends State<AzkarScreen> {
 
                     return Card(
                       color: ColorsManager.black,
-                      margin: const EdgeInsets.symmetric(vertical: 8),
+                      margin: context.edgeInsets(vertical: 8),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: context.borderRadius(all: 20),
                         side: const BorderSide(
                           color: ColorsManager.gold,
                           width: 2,
                         ),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.all(16.0),
+                        padding: context.edgeInsets(all: 16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
@@ -94,39 +95,39 @@ class _AzkarScreenState extends State<AzkarScreen> {
                               item.content,
                               textAlign: TextAlign.center,
                               textDirection: TextDirection.rtl,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 18,
+                                fontSize: context.sp(18),
                                 fontWeight: FontWeight.w600,
                                 height: 1.6,
                               ),
                             ),
                             if (item.description.isNotEmpty) ...[
-                              const SizedBox(height: 12),
+                              context.verticalSpace(12),
                               Text(
                                 item.description,
                                 textAlign: TextAlign.center,
                                 textDirection: TextDirection.rtl,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: ColorsManager.gold,
-                                  fontSize: 14,
+                                  fontSize: context.sp(14),
                                   fontStyle: FontStyle.italic,
                                 ),
                               ),
                             ],
                             if (item.reference.isNotEmpty) ...[
-                              const SizedBox(height: 8),
+                              context.verticalSpace(8),
                               Text(
                                 item.reference,
                                 textAlign: TextAlign.center,
                                 textDirection: TextDirection.rtl,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: ColorsManager.ofWhite,
-                                  fontSize: 12,
+                                  fontSize: context.sp(12),
                                 ),
                               ),
                             ],
-                            const SizedBox(height: 16),
+                            context.verticalSpace(16),
                             ValueListenableBuilder<int>(
                               valueListenable: countNotifier,
                               builder: (context, remainingCount, child) {
@@ -137,9 +138,9 @@ class _AzkarScreenState extends State<AzkarScreen> {
                                       countNotifier.value = remainingCount - 1;
                                     }
                                   },
-                                  borderRadius: BorderRadius.circular(20),
+                                  borderRadius: context.borderRadius(all: 20),
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(
+                                    padding: context.edgeInsets(
                                       horizontal: 24,
                                       vertical: 8,
                                     ),
@@ -147,33 +148,33 @@ class _AzkarScreenState extends State<AzkarScreen> {
                                       color: isCompleted
                                           ? Colors.green
                                           : ColorsManager.gold,
-                                      borderRadius: BorderRadius.circular(20),
+                                      borderRadius: context.borderRadius(all: 20),
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         if (isCompleted) ...[
-                                          const Icon(
+                                          Icon(
                                             Icons.check_circle,
                                             color: Colors.white,
-                                            size: 20,
+                                            size: context.sp(20),
                                           ),
-                                          const SizedBox(width: 6),
-                                          const Text(
+                                          context.horizontalSpace(6),
+                                          Text(
                                             "مكتمل",
                                             style: TextStyle(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,
-                                              fontSize: 15,
+                                              fontSize: context.sp(15),
                                             ),
                                           ),
                                         ] else ...[
                                           Text(
                                             "تكرار: $remainingCount",
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               color: Colors.black,
                                               fontWeight: FontWeight.bold,
-                                              fontSize: 15,
+                                              fontSize: context.sp(15),
                                             ),
                                           ),
                                         ],

@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:quran_app_abbas/core/sources/assets_manager.dart';
 import 'package:quran_app_abbas/core/sources/colors_manager.dart';
 import 'package:quran_app_abbas/core/sources/routes_manager.dart';
@@ -49,154 +50,162 @@ class _TimeState extends State<Time> {
         SafeArea(
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.all(16.0),
+            padding: context.edgeInsets(all: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(20.0),
+                  padding: context.edgeInsets(all: 20),
                   child: Center(child: Image.asset(ImageAssets.islamiLogo)),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  padding: context.edgeInsets(vertical: 24),
                   decoration: BoxDecoration(
                     color: ColorsManager.gold,
-                    borderRadius: BorderRadius.circular(40),
+                    borderRadius: context.borderRadius(all: 40),
                   ),
                   child: isLoading
-                      ? const SizedBox(
-                          height: 180,
-                          child: Center(
+                      ? SizedBox(
+                          height: context.h(180),
+                          child: const Center(
                             child: CircularProgressIndicator(
                               color: ColorsManager.black,
                             ),
                           ),
                         )
-                      : Column(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      prayerTimes?.gregorianDate ?? "",
-                                      style: const TextStyle(
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.bold,
+                      : SizedBox(
+                          height: context.h(301),
+                          width: context.w(390),
+                          child: Column(
+                            children: [
+                              Padding(
+                                padding: context.edgeInsets(horizontal: 16),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        prayerTimes?.gregorianDate ?? "",
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: context.sp(14),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      "Pray Time\n${prayerTimes?.weekday ?? ""}",
-                                      textAlign: TextAlign.center,
-                                      style: const TextStyle(
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.bold,
+                                    Expanded(
+                                      child: Text(
+                                        "Pray Time\n${prayerTimes?.weekday ?? ""}",
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: context.sp(14),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      prayerTimes?.hijriDate ?? "",
-                                      textAlign: TextAlign.end,
-                                      style: const TextStyle(
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.bold,
+                                    Expanded(
+                                      child: Text(
+                                        prayerTimes?.hijriDate ?? "",
+                                        textAlign: TextAlign.end,
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: context.sp(14),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            CarouselSlider.builder(
-                              itemCount: prayerTimes?.prayers.length ?? 6,
-                              itemBuilder: (context, index, realIndex) {
-                                final prayer = prayerTimes!.prayers[index];
-
-                                return Container(
-                                  width: 104,
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: 6,
-                                    horizontal: 6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
-                                    gradient: const LinearGradient(
-                                      colors: [
-                                        Color(0xFF202020),
-                                        Color(0xFFB19768),
-                                      ],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    ),
-                                  ),
-                                  child: Center(
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            prayer.name,
-                                            style: const TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 13,
-                                            ),
-                                          ),
-                                          Text(
-                                            prayer.time,
-                                            style: const TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                          Text(
-                                            prayer.period,
-                                            style: const TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 13,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                              options: CarouselOptions(
-                                initialPage: prayerTimes?.getNearestPrayerIndex() ?? 0,
-                                height: 140,
-                                viewportFraction: 0.3,
-                                enlargeFactor: 0.2,
-                                enableInfiniteScroll: false,
-                                enlargeCenterPage: true,
-                                autoPlayAnimationDuration: const Duration(
-                                  milliseconds: 300,
+                                  ],
                                 ),
                               ),
-                            ),
-                          ],
+                              context.verticalSpace(16),
+                              CarouselSlider.builder(
+                                itemCount: prayerTimes?.prayers.length ?? 6,
+                                itemBuilder: (context, index, realIndex) {
+                                  final prayer = prayerTimes!.prayers[index];
+
+                                  return Container(
+                                    width: context.w(104),
+                                    height: context.h(128),
+                                    padding: context.edgeInsets(
+                                      vertical: 6,
+                                      horizontal: 6,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      borderRadius: context.borderRadius(all: 20),
+                                      gradient: const LinearGradient(
+                                        colors: [
+                                          Color(0xFF202020),
+                                          Color(0xFFB19768),
+                                        ],
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Text(
+                                              prayer.name,
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: context.sp(13),
+                                              ),
+                                            ),
+                                            Text(
+                                              prayer.time,
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: context.sp(16),
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                            Text(
+                                              prayer.period,
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: context.sp(13),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                                options: CarouselOptions(
+                                  initialPage: prayerTimes?.getNearestPrayerIndex() ?? 0,
+                                  height: context.h(140),
+                                  viewportFraction: 0.3,
+                                  enlargeFactor: 0.2,
+                                  enableInfiniteScroll: false,
+                                  enlargeCenterPage: true,
+                                  autoPlayAnimationDuration: const Duration(
+                                    milliseconds: 300,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                 ),
-                const SizedBox(height: 20),
-                const Text(
+                context.verticalSpace(20),
+                Text(
                   "Azkar",
                   style: TextStyle(
                     color: ColorsManager.gold,
-                    fontSize: 20,
+                    fontSize: context.sp(20),
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 12),
+                context.verticalSpace(12),
                 GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -215,37 +224,41 @@ class _TimeState extends State<Time> {
                         arguments: AzkarModel.azkarCategories[index],
                       );
                     },
-                    child: Card(
-                      color: ColorsManager.black,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(24),
-                        side: const BorderSide(
-                          width: 2,
-                          color: ColorsManager.gold,
+                    child: SizedBox(
+                      height: context.h(259),
+                      width: context.w(185),
+                      child: Card(
+                        color: ColorsManager.black,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: context.borderRadius(all: 24),
+                          side: const BorderSide(
+                            width: 2,
+                            color: ColorsManager.gold,
+                          ),
                         ),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(12.0),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Expanded(
-                              child: Image.asset(
-                                AzkarModel.azkarCategories[index].imagePath,
-                                fit: BoxFit.contain,
+                        child: Padding(
+                          padding: context.edgeInsets(all: 12),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Image.asset(
+                                  AzkarModel.azkarCategories[index].imagePath,
+                                  fit: BoxFit.contain,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              AzkarModel.azkarCategories[index].name,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
+                              context.verticalSpace(8),
+                              Text(
+                                AzkarModel.azkarCategories[index].name,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: context.sp(14),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),

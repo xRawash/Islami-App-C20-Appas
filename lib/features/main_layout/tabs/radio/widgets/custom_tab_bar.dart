@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:quran_app_abbas/core/sources/colors_manager.dart';
 
 class CustomTabBar extends StatelessWidget {
@@ -19,7 +20,7 @@ class CustomTabBar extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: ColorsManager.black.withValues(alpha: 0.5),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: context.borderRadius(all: 12),
         ),
         child: TabBar(
           tabs: const [
@@ -27,12 +28,12 @@ class CustomTabBar extends StatelessWidget {
             Tab(text: "Reciters"),
           ],
           dividerColor: Colors.transparent,
-          labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          labelStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: context.sp(16)),
           labelColor: ColorsManager.black,
           unselectedLabelColor: ColorsManager.ofWhite,
           indicator: BoxDecoration(
             color: ColorsManager.gold,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: context.borderRadius(all: 12),
           ),
           indicatorSize: TabBarIndicatorSize.tab,
           onTap: onTabChanged,

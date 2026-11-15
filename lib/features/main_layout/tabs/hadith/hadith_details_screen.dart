@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:quran_app_abbas/core/sources/assets_manager.dart';
 import 'package:quran_app_abbas/core/sources/colors_manager.dart';
 import 'package:quran_app_abbas/models/hadith_model.dart';
@@ -21,7 +22,7 @@ class HadithDetailsScreen extends StatelessWidget {
           ),
           child: IntrinsicHeight(
             child: Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: context.edgeInsets(all: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -31,20 +32,20 @@ class HadithDetailsScreen extends StatelessWidget {
                       Image.asset(ImageAssets.imgLeftCorner),
                       Text(
                         hadith.title,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: ColorsManager.gold,
-                          fontSize: 25,
+                          fontSize: context.sp(25),
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       Image.asset(ImageAssets.imgRightCorner),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  context.verticalSpace(16),
                   Container(
-                    padding: const EdgeInsets.all(20.0),
+                    padding: context.edgeInsets(all: 20),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: context.borderRadius(all: 20),
                       border: Border.all(
                         color: ColorsManager.gold,
                         width: 2,
@@ -55,16 +56,16 @@ class HadithDetailsScreen extends StatelessWidget {
                       hadith.content,
                       textAlign: TextAlign.center,
                       textDirection: TextDirection.rtl,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: ColorsManager.gold,
-                        fontSize: 22,
+                        fontSize: context.sp(22),
                         height: 1.8,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
                   const Spacer(),
-                  const SizedBox(height: 16),
+                  context.verticalSpace(16),
                   Image.asset(
                     ImageAssets.imgBottomDecoration,
                     fit: BoxFit.cover,

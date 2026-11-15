@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:quran_app_abbas/core/prefs_manager/prefs_manager.dart';
 import 'package:quran_app_abbas/core/sources/assets_manager.dart';
 import 'package:quran_app_abbas/core/sources/colors_manager.dart';
@@ -34,12 +35,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.only(top: 40),
+        padding: context.edgeInsets(top: 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Center(child: Image.asset(ImageAssets.islamiLogo)),
-            SizedBox(height: 16),
+            context.verticalSpace(16),
             Expanded(
               flex: 9,
               child: PageView.builder(
@@ -50,30 +51,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   setState(() {});
                 },
                 itemBuilder: ((context, index) => Column(
-                  spacing: 10,
-                  children: [
-                    pages[index].pageImage,
-                    Text(
-                      pages[index].pageLabel ?? "",
-                      style: Theme.of(context).textTheme.bodyLarge,
-                      textAlign: TextAlign.center,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    SizedBox(height: 16),
-                    Text(
-                      pages[index].pageDescription ?? "",
-                      style: Theme.of(context).textTheme.bodyMedium,
-                      textAlign: TextAlign.center,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 3,
-                    ),
-                  ],
-                )),
+                      children: [
+                        Expanded(child: pages[index].pageImage),
+                        context.verticalSpace(10),
+                        Text(
+                          pages[index].pageLabel ?? "",
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: context.sp(24)),
+                          textAlign: TextAlign.center,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        context.verticalSpace(16),
+                        Text(
+                          pages[index].pageDescription ?? "",
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: context.sp(16)),
+                          textAlign: TextAlign.center,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 3,
+                        ),
+                      ],
+                    )),
               ),
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: context.edgeInsets(all: 16),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -82,7 +83,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             onPressed: () {
                               setState(() {
                                 _pageController.previousPage(
-                                  duration: Duration(milliseconds: 300),
+                                  duration: const Duration(milliseconds: 300),
                                   curve: Curves.easeInOut,
                                 );
                               });
@@ -95,21 +96,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               style: Theme.of(context).textTheme.bodyMedium,
                             ),
                           )
-                        : Text(""),
+                        : const Text(""),
                     Center(
                       child: SmoothPageIndicator(
                         controller: _pageController,
                         count: pages.length,
                         onDotClicked: ((index) => setState(() {
-                          _pageController.animateToPage(
-                            index,
-                            duration: Duration(milliseconds: 300),
-                            curve: Curves.easeInOut,
-                          );
-                        })),
+                              _pageController.animateToPage(
+                                index,
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.easeInOut,
+                              );
+                            })),
                         effect: WormEffect(
-                          dotHeight: 7,
-                          dotWidth: 7,
+                          dotHeight: context.h(7),
+                          dotWidth: context.w(7),
                           dotColor: ColorsManager.ofWhite,
                           activeDotColor: ColorsManager.gold,
                         ),
@@ -120,7 +121,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             onPressed: () {
                               setState(() {
                                 _pageController.nextPage(
-                                  duration: Duration(milliseconds: 300),
+                                  duration: const Duration(milliseconds: 300),
                                   curve: Curves.easeInOut,
                                 );
                               });
@@ -135,7 +136,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           )
                         : TextButton(
                             onPressed: () async {
-                             PrefsManager.saveOnboardingStatus();
+                              await PrefsManager.saveOnboardingStatus();
                               if (context.mounted) {
                                 Navigator.pushReplacementNamed(
                                   context,
