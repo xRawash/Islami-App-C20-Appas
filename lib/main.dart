@@ -5,7 +5,6 @@ import 'package:quran_app_abbas/core/prefs_manager/prefs_manager.dart';
 import 'package:quran_app_abbas/core/sources/routes_manager.dart';
 import 'package:quran_app_abbas/features/splash_animation/splash_screen.dart';
 
-final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,18 +28,19 @@ class Islami extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          navigatorKey: navigatorKey,
           theme: ThemeManager.light,
           darkTheme: ThemeManager.dark,
           themeMode: ThemeMode.system,
           onGenerateRoute: RoutesManager.onGenerateRoute,
-          home: SplashScreen(
-            onFinished: () => navigatorKey.currentState?.pushReplacementNamed(
-              isFinishedOnboarding
-                  ? RoutesManager.mainLayout
-                  : RoutesManager.onboardingScreen,
-            ),
+          home: Builder(
+            builder: (context) => SplashScreen(
+          onFinished: () => Navigator.of(context).pushReplacementNamed(
+            isFinishedOnboarding
+                ? RoutesManager.mainLayout
+                : RoutesManager.onboardingScreen,
           ),
+        ),
+        ),
         );
       },
     );
