@@ -12,12 +12,26 @@ final class SuraDetailsLoading extends SuraDetailsState {
 }
 
 final class SuraDetailsLoaded extends SuraDetailsState {
-  final List<String> verses;
+  final List<String> pages;
+  final int currentPage;
 
-  const SuraDetailsLoaded(this.verses);
+  const SuraDetailsLoaded({
+    required this.pages,
+    this.currentPage = 0,
+  });
+
+  SuraDetailsLoaded copyWith({
+    List<String>? pages,
+    int? currentPage,
+  }) {
+    return SuraDetailsLoaded(
+      pages: pages ?? this.pages,
+      currentPage: currentPage ?? this.currentPage,
+    );
+  }
 
   @override
-  List<Object?> get props => [verses];
+  List<Object?> get props => [pages, currentPage];
 }
 
 final class SuraDetailsError extends SuraDetailsState {

@@ -21,20 +21,39 @@ class SuraDetailsScreen extends StatelessWidget {
   }
 }
 
-class _SuraDetailsView extends StatelessWidget {
+class _SuraDetailsView extends StatefulWidget {
   const _SuraDetailsView({required this.sura});
 
   final SuraEntity sura;
 
-  bool get _hasBasmala => sura.suraIndex != "1" && sura.suraIndex != "9";
+  @override
+  State<_SuraDetailsView> createState() => _SuraDetailsViewState();
+}
 
-  List<String> _buildParagraphs(List<String> verses, {int chunkSize = 10}) {
-    final List<String> paragraphs = [];
-    for (int i = 0; i < verses.length; i += chunkSize) {
-      final end = (i + chunkSize < verses.length) ? i + chunkSize : verses.length;
-      paragraphs.add(verses.sublist(i, end).join(' '));
-    }
-    return paragraphs;
+class _SuraDetailsViewState extends State<_SuraDetailsView> {
+  late final PageController _pageController;
+
+  bool get _hasBasmala =>
+      widget.sura.suraIndex != "1" && widget.sura.suraIndex != "9";
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _goToPage(int index) {
+    _pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
   }
 
   @override
@@ -47,139 +66,175 @@ class _SuraDetailsView extends StatelessWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(sura.suraNameEn)),
-      body: BlocBuilder<SuraDetailsCubit, SuraDetailsState>(
-        builder: (context, state) {
-          return CustomScrollView(
-            physics: const BouncingScrollPhysics(),
-            slivers: [
-              SliverPadding(
-                padding: context.edgeInsets(
-                  left: 16,
-                  right: 16,
-                  top: 24,
-                  bottom: 16,
-                ),
-                sliver: SliverToBoxAdapter(
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Image.asset(ImageAssets.imgLeftCorner),
-                          Image.asset(ImageAssets.imgRightCorner),
-                        ],
+      appBar: AppBar(title: Text(widget.sura.suraNameEn)),
+      body: SafeArea(
+        child: Padding(
+          padding: context.edgeInsets(horizontal: 16, top: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: context.edgeInsets(vertical: 8),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Image.asset(ImageAssets.imgLeftCorner),
+                        Image.asset(ImageAssets.imgRightCorner),
+                      ],
+                    ),
+                    Text(
+                      widget.sura.suraNameAr,
+                      style: TextStyle(
+                        color: ColorsManager.gold,
+                        fontSize: context.sp(26),
+                        fontWeight: FontWeight.bold,
                       ),
-                      Text(
-                        sura.suraNameAr,
-                        style: TextStyle(
-                          color: ColorsManager.gold,
-                          fontSize: context.sp(26),
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-              ...switch (state) {
-                SuraDetailsLoading() => [
-                    SliverToBoxAdapter(
-                      child: SizedBox(
-                        height: context.h(300),
-                        child: const Center(
+              context.verticalSpace(12),
+              Expanded(
+                child: BlocBuilder<SuraDetailsCubit, SuraDetailsState>(
+                  builder: (context, state) {
+                    return switch (state) {
+                      SuraDetailsLoading() => const Center(
                           child: CircularProgressIndicator(
                             color: ColorsManager.gold,
                           ),
                         ),
-                      ),
-                    ),
-                  ],
-                SuraDetailsError(message: final msg) => [
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: context.edgeInsets(all: 16),
-                        child: Center(
+                      SuraDetailsError(message: final msg) => Center(
                           child: Text(
                             msg,
                             style: const TextStyle(color: ColorsManager.gold),
                           ),
                         ),
-                      ),
-                    ),
-                  ],
-                SuraDetailsLoaded(verses: final verses) => () {
-                    final paragraphs = _buildParagraphs(verses);
-                    return [
-                      SliverPadding(
-                        padding: context.edgeInsets(horizontal: 16),
-                        sliver: DecoratedSliver(
-                          decoration: BoxDecoration(
-                            borderRadius: context.borderRadius(all: 20),
-                            border: Border.all(
-                              color: ColorsManager.gold,
-                              width: 2,
+                      SuraDetailsLoaded(
+                        pages: final pages,
+                        currentPage: final currentPage,
+                      ) =>
+                        Column(
+                          children: [
+                            Expanded(
+                              child: Directionality(
+                                textDirection: TextDirection.rtl,
+                                child: PageView.builder(
+                                  controller: _pageController,
+                                  physics: const BouncingScrollPhysics(),
+                                  itemCount: pages.length,
+                                  onPageChanged: (index) => context
+                                      .read<SuraDetailsCubit>()
+                                      .onPageChanged(index),
+                                  itemBuilder: (context, index) {
+                                    return Container(
+                                      margin:
+                                          context.edgeInsets(horizontal: 2),
+                                      padding: context.edgeInsets(all: 20),
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            context.borderRadius(all: 20),
+                                        border: Border.all(
+                                          color: ColorsManager.gold,
+                                          width: 2,
+                                        ),
+                                        color: ColorsManager.black,
+                                      ),
+                                      child: SingleChildScrollView(
+                                        physics: const BouncingScrollPhysics(),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.stretch,
+                                          children: [
+                                            if (_hasBasmala && index == 0) ...[
+                                              Center(
+                                                child: Text(
+                                                  "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+                                                  textAlign: TextAlign.right,
+                                                  textDirection:
+                                                      TextDirection.rtl,
+                                                  style: verseStyle,
+                                                ),
+                                              ),
+                                              context.verticalSpace(12),
+                                            ],
+                                            Text(
+                                              pages[index],
+                                              textAlign: TextAlign.right,
+                                              textDirection: TextDirection.rtl,
+                                              style: verseStyle,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
                             ),
-                            color: ColorsManager.black,
-                          ),
-                          sliver: SliverPadding(
-                            padding: context.edgeInsets(all: 20),
-                            sliver: SliverList.builder(
-                              itemCount:
-                                  paragraphs.length + (_hasBasmala ? 1 : 0),
-                              itemBuilder: (context, index) {
-                                if (_hasBasmala && index == 0) {
-                                  return Padding(
-                                    padding: context.edgeInsets(bottom: 16),
-                                    child: Center(
-                                      child: Text(
-                                        "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
-                                        textAlign: TextAlign.right,
-                                        textDirection: TextDirection.rtl,
-                                        style: verseStyle,
+                            if (pages.length > 1) ...[
+                              context.verticalSpace(8),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  IconButton(
+                                    onPressed: currentPage < pages.length - 1
+                                        ? () => _goToPage(currentPage + 1)
+                                        : null,
+                                    icon: Icon(
+                                      Icons.chevron_left_rounded,
+                                      color: currentPage < pages.length - 1
+                                          ? ColorsManager.gold
+                                          : ColorsManager.gold
+                                              .withValues(alpha: 0.3),
+                                      size: context.sp(28),
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding:
+                                        context.edgeInsets(horizontal: 12),
+                                    child: Text(
+                                      "${currentPage + 1} / ${pages.length}",
+                                      style: TextStyle(
+                                        color: ColorsManager.gold,
+                                        fontSize: context.sp(16),
+                                        fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                  );
-                                }
-                                final paragraphIndex =
-                                    _hasBasmala ? index - 1 : index;
-                                return Text(
-                                  paragraphs[paragraphIndex],
-                                  textAlign: TextAlign.right,
-                                  textDirection: TextDirection.rtl,
-                                  style: verseStyle,
-                                );
-                              },
-                            ),
-                          ),
+                                  ),
+                                  IconButton(
+                                    onPressed: currentPage > 0
+                                        ? () => _goToPage(currentPage - 1)
+                                        : null,
+                                    icon: Icon(
+                                      Icons.chevron_right_rounded,
+                                      color: currentPage > 0
+                                          ? ColorsManager.gold
+                                          : ColorsManager.gold
+                                              .withValues(alpha: 0.3),
+                                      size: context.sp(28),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ],
                         ),
-                      ),
-                    ];
-                  }(),
-              },
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding: context.edgeInsets(
-                      left: 16,
-                      right: 16,
-                      top: 16,
-                      bottom: 16,
-                    ),
-                    child: Image.asset(
-                      ImageAssets.imgBottomDecoration,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                    ),
-                  ),
+                    };
+                  },
                 ),
               ),
+              context.verticalSpace(8),
+              Image.asset(
+                ImageAssets.imgBottomDecoration,
+                fit: BoxFit.cover,
+                width: double.infinity,
+              ),
             ],
-          );
-        },
+          ),
+        ),
       ),
     );
   }
