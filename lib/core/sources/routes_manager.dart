@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
-import 'package:quran_app_abbas/features/main_layout/main_layout.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/hadith/hadith_details_screen.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/time/azkar_screen/azkar_screen.dart';
-import 'package:quran_app_abbas/features/onboarding_screen/onboarding_screen.dart';
-import 'package:quran_app_abbas/features/sura_details/sura_details_screen.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/main_layout.dart';
+import 'package:quran_app_abbas/features/main_layout/tabs/hadith/presentation/pages/hadith_details_screen.dart';
+import 'package:quran_app_abbas/features/main_layout/tabs/time/presentation/pages/azkar_screen.dart';
+import 'package:quran_app_abbas/features/onboarding_screen/presentation/pages/onboarding_screen.dart';
+import 'package:quran_app_abbas/features/sura_details/presentation/pages/sura_details_screen.dart';
 
 abstract class RoutesManager {
   static const String mainLayout = '/mainLayout';
@@ -13,19 +13,20 @@ abstract class RoutesManager {
   static const String azkarScreen = 'azkarScreen';
 
   static Map<String, WidgetBuilder> routes = {
-    mainLayout: (context) => MainLayout(),
-    suraDetailsScreen: (context) => SuraDetailsScreen(),
-    hadithDetailsScreen: (_) => HadithDetailsScreen(),
-    onboardingScreen: (_) => OnboardingScreen(),
-    azkarScreen: (_) => AzkarScreen(),
+    mainLayout: (context) => const MainLayout(),
+    suraDetailsScreen: (context) => const SuraDetailsScreen(),
+    hadithDetailsScreen: (_) => const HadithDetailsScreen(),
+    onboardingScreen: (_) => const OnboardingScreen(),
+    azkarScreen: (_) => const AzkarScreen(),
   };
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
-    WidgetBuilder? builder = routes[settings.name];
+    final WidgetBuilder? builder = routes[settings.name];
     if (builder != null) {
       return PageRouteBuilder(
         settings: settings,
-        pageBuilder: (context, animation, secondaryAnimation) => builder(context),
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            builder(context),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(
             opacity: animation,

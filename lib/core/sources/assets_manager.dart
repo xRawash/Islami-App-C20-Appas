@@ -2,6 +2,13 @@ const String base = "assets/images/";
 
 class ImageAssets {
   static const String splashLogo = "${base}splash.png";
+  static const String splashBg = "${base}splash_bg.png";
+  static const String ornamentLeft = "${base}ornament_left.png";
+  static const String ornamentRight = "${base}ornament_right.png";
+  static const String lantern = "${base}lantern.png";
+  static const String mosqueLine = "${base}mosque_line.png";
+  static const String islamiSplash = "${base}islami_splash.png";
+  static const String islamiBranding = "${base}islami_branding.png";
   static const String brandingImage = "${base}branding_image.png";
   static const String quranTabBg = "${base}quran_tab_bg.png";
   static const String islamiLogo = "${base}islami_logo.png";
