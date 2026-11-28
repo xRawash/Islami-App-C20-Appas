@@ -43,12 +43,77 @@ class _SebhaViewState extends State<_SebhaView> {
     super.dispose();
   }
 
+  Future<void> _showAddPraiseDialog(BuildContext context) async {
+    final cubit = context.read<SebhaCubit>();
+    final String? enteredText = await showDialog<String>(
+      context: context,
+      builder: (_) => const _AddPraiseDialog(),
+    );
+
+    if (enteredText != null && enteredText.trim().isNotEmpty) {
+      await cubit.addPraise(enteredText);
+    }
+  }
+
+  Future<void> _confirmDeletePraise(
+    BuildContext context,
+    String praiseText,
+  ) async {
+    final cubit = context.read<SebhaCubit>();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: ColorsManager.black,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: const BorderSide(color: ColorsManager.gold, width: 2),
+          ),
+          title: const Text(
+            "Delete Praise",
+            style: TextStyle(
+              color: ColorsManager.gold,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          content: Text(
+            'Are you sure you want to delete "$praiseText"?',
+            style: const TextStyle(color: ColorsManager.ofWhite),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text(
+                "Cancel",
+                style: TextStyle(color: ColorsManager.ofWhite),
+              ),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: const Text(
+                "Delete",
+                style: TextStyle(
+                  color: Colors.redAccent,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirmed == true) {
+      await cubit.deleteCurrentPraise();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<SebhaCubit, SebhaState>(
       listenWhen: (previous, current) => current.shouldAnimatePage,
       listener: (context, state) {
-        if (state.shouldAnimatePage) {
+        if (state.shouldAnimatePage && _praisesController.hasClients) {
           _praisesController.animateToPage(
             state.currentPageIndex,
             duration: const Duration(milliseconds: 300),
@@ -109,29 +174,36 @@ class _SebhaViewState extends State<_SebhaView> {
                                       curve: Curves.easeOut,
                                       child: Image.asset(ImageAssets.sebhaBody),
                                     ),
-                                    Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          state.praises[index],
-                                          textAlign: TextAlign.center,
-                                          style: const TextStyle(
-                                            fontSize: 28,
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.white,
+                                    Padding(
+                                      padding:
+                                          context.edgeInsets(horizontal: 48),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            state.praises[index].text,
+                                            textAlign: TextAlign.center,
+                                            textDirection: TextDirection.rtl,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontSize: 26,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
+                                            ),
                                           ),
-                                        ),
-                                        const SizedBox(height: 12),
-                                        Text(
-                                          "${state.counts[index]}",
-                                          style: const TextStyle(
-                                            fontSize: 34,
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.white,
+                                          const SizedBox(height: 12),
+                                          Text(
+                                            "${state.counts[index]}",
+                                            style: const TextStyle(
+                                              fontSize: 34,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -143,23 +215,70 @@ class _SebhaViewState extends State<_SebhaView> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: SmoothPageIndicator(
-                      controller: _praisesController,
-                      count: state.praises.length,
-                      effect: const WormEffect(
-                        activeDotColor: ColorsManager.gold,
-                        dotColor: ColorsManager.ofWhite,
-                        dotHeight: 10,
-                        dotWidth: 10,
-                      ),
-                      onDotClicked: (index) {
-                        _praisesController.animateToPage(
-                          index,
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.easeInOut,
-                        );
-                      },
+                    padding: context.edgeInsets(horizontal: 16, vertical: 12),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        if (state.canDeleteCurrent)
+                          IconButton(
+                            onPressed: () => _confirmDeletePraise(
+                              context,
+                              state.praises[state.currentPageIndex].text,
+                            ),
+                            tooltip: "Delete custom praise",
+                            style: IconButton.styleFrom(
+                              backgroundColor:
+                                  ColorsManager.black.withValues(alpha: 0.6),
+                              side: const BorderSide(
+                                color: Colors.redAccent,
+                                width: 1.5,
+                              ),
+                            ),
+                            icon: const Icon(
+                              Icons.delete_outline_rounded,
+                              color: Colors.redAccent,
+                            ),
+                          )
+                        else
+                          const SizedBox(width: 48),
+                        if (state.praises.isNotEmpty)
+                          Flexible(
+                            child: SmoothPageIndicator(
+                              controller: _praisesController,
+                              count: state.praises.length,
+                              effect: const ScrollingDotsEffect(
+                                activeDotColor: ColorsManager.gold,
+                                dotColor: ColorsManager.ofWhite,
+                                dotHeight: 10,
+                                dotWidth: 10,
+                                maxVisibleDots: 7,
+                              ),
+                              onDotClicked: (index) {
+                                _praisesController.animateToPage(
+                                  index,
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.easeInOut,
+                                );
+                              },
+                            ),
+                          ),
+                        IconButton(
+                          onPressed: () => _showAddPraiseDialog(context),
+                          tooltip: "Add custom praise",
+                          style: IconButton.styleFrom(
+                            backgroundColor:
+                                ColorsManager.black.withValues(alpha: 0.6),
+                            side: const BorderSide(
+                              color: ColorsManager.gold,
+                              width: 1.5,
+                            ),
+                          ),
+                          icon: const Icon(
+                            Icons.add_rounded,
+                            color: ColorsManager.gold,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -168,6 +287,77 @@ class _SebhaViewState extends State<_SebhaView> {
           ],
         );
       },
+    );
+  }
+}
+
+class _AddPraiseDialog extends StatefulWidget {
+  const _AddPraiseDialog();
+
+  @override
+  State<_AddPraiseDialog> createState() => _AddPraiseDialogState();
+}
+
+class _AddPraiseDialogState extends State<_AddPraiseDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: ColorsManager.black,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: const BorderSide(color: ColorsManager.gold, width: 2),
+      ),
+      title: const Text(
+        "Add Praise",
+        style: TextStyle(
+          color: ColorsManager.gold,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        textDirection: TextDirection.rtl,
+        cursorColor: ColorsManager.gold,
+        style: const TextStyle(color: ColorsManager.ofWhite, fontSize: 18),
+        decoration: const InputDecoration(
+          labelText: "Enter your praise",
+        ),
+        onSubmitted: (value) => Navigator.pop(context, value),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text(
+            "Cancel",
+            style: TextStyle(color: ColorsManager.ofWhite),
+          ),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context, _controller.text),
+          child: const Text(
+            "Add",
+            style: TextStyle(
+              color: ColorsManager.gold,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

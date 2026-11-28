@@ -73,6 +73,10 @@ import '../../features/main_layout/tabs/sebha/data/repositories/sebha_repository
     as _i208;
 import '../../features/main_layout/tabs/sebha/domain/repositories/sebha_repository.dart'
     as _i749;
+import '../../features/main_layout/tabs/sebha/domain/usecases/add_praise_usecase.dart'
+    as _i477;
+import '../../features/main_layout/tabs/sebha/domain/usecases/delete_praise_usecase.dart'
+    as _i625;
 import '../../features/main_layout/tabs/sebha/domain/usecases/get_praises_usecase.dart'
     as _i567;
 import '../../features/main_layout/tabs/sebha/presentation/cubit/sebha_cubit.dart'
@@ -160,9 +164,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i978.HadithLocalDataSource>(
       () => const _i978.HadithLocalDataSourceImpl(),
     );
-    gh.lazySingleton<_i850.SebhaLocalDataSource>(
-      () => const _i850.SebhaLocalDataSourceImpl(),
-    );
     gh.lazySingleton<_i675.SuraDetailsLocalDataSource>(
       () => const _i675.SuraDetailsLocalDataSourceImpl(),
     );
@@ -174,9 +175,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i643.RadioRemoteDataSource>(
       () => _i643.RadioRemoteDataSourceImpl(gh<_i519.Client>()),
-    );
-    gh.lazySingleton<_i749.SebhaRepository>(
-      () => _i208.SebhaRepositoryImpl(gh<_i850.SebhaLocalDataSource>()),
     );
     gh.lazySingleton<_i220.TimeLocalDataSource>(
       () => _i220.TimeLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
@@ -195,14 +193,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i277.LoadHadithUseCase>(
       () => _i277.LoadHadithUseCase(gh<_i264.HadithRepository>()),
     );
+    gh.lazySingleton<_i850.SebhaLocalDataSource>(
+      () => _i850.SebhaLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
+    );
     gh.lazySingleton<_i679.OnboardingLocalDataSource>(
       () => _i679.OnboardingLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i499.LoadSuraVersesUseCase>(
       () => _i499.LoadSuraVersesUseCase(gh<_i999.SuraDetailsRepository>()),
-    );
-    gh.lazySingleton<_i567.GetPraisesUseCase>(
-      () => _i567.GetPraisesUseCase(gh<_i749.SebhaRepository>()),
     );
     gh.lazySingleton<_i509.QuranLocalDataSource>(
       () => _i509.QuranLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
@@ -285,9 +283,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i193.SplashRepository>(
       () => _i424.SplashRepositoryImpl(gh<_i856.SplashLocalDataSource>()),
     );
-    gh.factory<_i754.SebhaCubit>(
-      () => _i754.SebhaCubit(gh<_i567.GetPraisesUseCase>()),
-    );
     gh.factory<_i599.TimeCubit>(
       () => _i599.TimeCubit(
         gh<_i772.GetPrayerTimesUseCase>(),
@@ -296,6 +291,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i851.ToggleNotificationsMutedUseCase>(),
         gh<_i403.SchedulePrayerNotificationsUseCase>(),
       ),
+    );
+    gh.lazySingleton<_i749.SebhaRepository>(
+      () => _i208.SebhaRepositoryImpl(gh<_i850.SebhaLocalDataSource>()),
     );
     gh.lazySingleton<_i706.CheckOnboardingStatusUseCase>(
       () => _i706.CheckOnboardingStatusUseCase(gh<_i193.SplashRepository>()),
@@ -315,6 +313,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i476.MainLayoutCubit>(
       () => _i476.MainLayoutCubit(gh<_i512.GetNavTabsUseCase>()),
     );
+    gh.lazySingleton<_i477.AddPraiseUseCase>(
+      () => _i477.AddPraiseUseCase(gh<_i749.SebhaRepository>()),
+    );
+    gh.lazySingleton<_i625.DeletePraiseUseCase>(
+      () => _i625.DeletePraiseUseCase(gh<_i749.SebhaRepository>()),
+    );
+    gh.lazySingleton<_i567.GetPraisesUseCase>(
+      () => _i567.GetPraisesUseCase(gh<_i749.SebhaRepository>()),
+    );
     gh.factory<_i725.RadioCubit>(
       () => _i725.RadioCubit(
         gh<_i605.GetRadioChannelsUseCase>(),
@@ -331,6 +338,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i422.AzkarCubit>(
       () => _i422.AzkarCubit(gh<_i724.LoadAzkarUseCase>()),
+    );
+    gh.factory<_i754.SebhaCubit>(
+      () => _i754.SebhaCubit(
+        gh<_i567.GetPraisesUseCase>(),
+        gh<_i477.AddPraiseUseCase>(),
+        gh<_i625.DeletePraiseUseCase>(),
+      ),
     );
     return this;
   }

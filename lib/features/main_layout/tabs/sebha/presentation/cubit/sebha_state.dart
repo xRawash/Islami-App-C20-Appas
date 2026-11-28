@@ -1,7 +1,8 @@
 import 'package:equatable/equatable.dart';
+import 'package:quran_app_abbas/features/main_layout/tabs/sebha/domain/entities/praise_entity.dart';
 
 class SebhaState extends Equatable {
-  final List<String> praises;
+  final List<PraiseEntity> praises;
   final List<int> counts;
   final int currentPageIndex;
   final double turns;
@@ -15,8 +16,14 @@ class SebhaState extends Equatable {
     this.shouldAnimatePage = false,
   });
 
+  bool get canDeleteCurrent =>
+      praises.isNotEmpty &&
+      currentPageIndex >= 0 &&
+      currentPageIndex < praises.length &&
+      praises[currentPageIndex].isCustom;
+
   SebhaState copyWith({
-    List<String>? praises,
+    List<PraiseEntity>? praises,
     List<int>? counts,
     int? currentPageIndex,
     double? turns,
