@@ -1,6 +1,9 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran_app_abbas/features/main_layout/presentation/pages/main_layout.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/hadith/presentation/pages/hadith_details_screen.dart';
+import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/audio_player_cubit.dart';
+import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/widgets/mini_audio_player_bar.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/time/presentation/pages/azkar_screen.dart';
 import 'package:quran_app_abbas/features/onboarding_screen/presentation/pages/onboarding_screen.dart';
 import 'package:quran_app_abbas/features/sura_details/presentation/pages/sura_details_screen.dart';
@@ -23,10 +26,30 @@ abstract class RoutesManager {
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     final WidgetBuilder? builder = routes[settings.name];
     if (builder != null) {
+      final bool showMiniPlayer =
+          settings.name != mainLayout && settings.name != onboardingScreen;
       return PageRouteBuilder(
         settings: settings,
-        pageBuilder: (context, animation, secondaryAnimation) =>
-            builder(context),
+        pageBuilder: (context, animation, secondaryAnimation) {
+          final page = builder(context);
+          if (!showMiniPlayer) return page;
+          return Column(
+            children: [
+              Expanded(child: page),
+              MiniAudioPlayerBar(
+                useBottomSafeArea: true,
+                onTap: () {
+                  context.read<AudioPlayerCubit>().requestNavigateToPlayer();
+                  Navigator.of(context).popUntil(
+                    (route) =>
+                        route.isFirst ||
+                        route.settings.name == RoutesManager.mainLayout,
+                  );
+                },
+              ),
+            ],
+          );
+        },
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(
             opacity: animation,

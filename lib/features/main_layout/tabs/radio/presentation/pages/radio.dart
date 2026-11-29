@@ -1,27 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quran_app_abbas/core/di/injection.dart';
 import 'package:quran_app_abbas/core/sources/assets_manager.dart';
 import 'package:quran_app_abbas/core/sources/colors_manager.dart';
 import 'package:quran_app_abbas/features/main_layout/presentation/widgets/islami_logo_header.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/audio_player_cubit.dart';
+import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/audio_player_state.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/radio_cubit.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/radio_state.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/widgets/audio_player_widget.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/widgets/custom_tab_bar.dart';
+import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/widgets/mini_audio_player_bar.dart';
 
 class Radio extends StatelessWidget {
   const Radio({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => getIt<RadioCubit>()..init()),
-        BlocProvider.value(value: getIt<AudioPlayerCubit>()),
-      ],
-      child: const _RadioView(),
-    );
+    return const _RadioView();
   }
 }
 
@@ -39,6 +34,7 @@ class _RadioViewState extends State<_RadioView> {
   void initState() {
     super.initState();
     _searchController = TextEditingController();
+    context.read<RadioCubit>().ensureInitialized();
   }
 
   @override
@@ -57,6 +53,19 @@ class _RadioViewState extends State<_RadioView> {
     if (state.selectedTabIndex == 0) return "Search Radio";
     if (state.selectedSura == null) return "Search Sura";
     return "Search Reciter";
+  }
+
+  bool _isPlayingItemVisible(RadioState state, String? playingUrl) {
+    if (playingUrl == null) return false;
+    if (state.selectedTabIndex == 0) {
+      return state.filteredRadioChannels
+          .any((channel) => channel.url == playingUrl);
+    }
+    final selectedSura = state.selectedSura;
+    if (selectedSura == null) return false;
+    final int suraNum = int.tryParse(selectedSura.suraIndex) ?? 1;
+    return state.filteredReciters
+        .any((reciter) => reciter.getSuraAudioUrl(suraNum) == playingUrl);
   }
 
   @override
@@ -78,59 +87,83 @@ class _RadioViewState extends State<_RadioView> {
               width: double.infinity,
               height: double.infinity,
             ),
-            SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
-                  children: [
-                    const IslamiLogoHeader(),
-                    const SizedBox(height: 8),
-                    CustomTabBar(
-                      selectedIndex: state.selectedTabIndex,
-                      onTabChanged: (index) =>
-                          context.read<RadioCubit>().changeTab(index),
-                    ),
-                    const SizedBox(height: 16),
-                    TextField(
-                      controller: _searchController,
-                      onChanged: (input) =>
-                          context.read<RadioCubit>().updateSearchQuery(input),
-                      cursorColor: ColorsManager.ofWhite,
-                      style: const TextStyle(
-                        color: ColorsManager.ofWhite,
-                        fontSize: 16,
+            Column(
+              children: [
+                Expanded(
+                  child: SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Column(
+                        children: [
+                          const IslamiLogoHeader(),
+                          const SizedBox(height: 8),
+                          CustomTabBar(
+                            selectedIndex: state.selectedTabIndex,
+                            onTabChanged: (index) =>
+                                context.read<RadioCubit>().changeTab(index),
+                          ),
+                          const SizedBox(height: 16),
+                          TextField(
+                            controller: _searchController,
+                            onChanged: (input) => context
+                                .read<RadioCubit>()
+                                .updateSearchQuery(input),
+                            cursorColor: ColorsManager.ofWhite,
+                            style: const TextStyle(
+                              color: ColorsManager.ofWhite,
+                              fontSize: 16,
+                            ),
+                            decoration: InputDecoration(
+                              labelText: _searchLabel(state),
+                              prefixIcon: const Icon(
+                                Icons.search_rounded,
+                                color: ColorsManager.gold,
+                              ),
+                              suffixIcon: state.searchQuery.isNotEmpty
+                                  ? IconButton(
+                                      onPressed: () {
+                                        _clearSearchField();
+                                        context
+                                            .read<RadioCubit>()
+                                            .updateSearchQuery('');
+                                      },
+                                      icon: const Icon(
+                                        Icons.close_rounded,
+                                        color: ColorsManager.gold,
+                                      ),
+                                    )
+                                  : null,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Expanded(
+                            child: state.selectedTabIndex == 0
+                                ? _buildRadioTab(state)
+                                : _buildRecitersTab(context, state),
+                          ),
+                        ],
                       ),
-                      decoration: InputDecoration(
-                        labelText: _searchLabel(state),
-                        prefixIcon: const Icon(
-                          Icons.search_rounded,
-                          color: ColorsManager.gold,
-                        ),
-                        suffixIcon: state.searchQuery.isNotEmpty
-                            ? IconButton(
-                                onPressed: () {
-                                  _clearSearchField();
-                                  context
-                                      .read<RadioCubit>()
-                                      .updateSearchQuery('');
-                                },
-                                icon: const Icon(
-                                  Icons.close_rounded,
-                                  color: ColorsManager.gold,
-                                ),
-                              )
-                            : null,
-                      ),
                     ),
-                    const SizedBox(height: 16),
-                    Expanded(
-                      child: state.selectedTabIndex == 0
-                          ? _buildRadioTab(state)
-                          : _buildRecitersTab(context, state),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+                BlocBuilder<AudioPlayerCubit, AudioPlayerState>(
+                  builder: (context, audioState) {
+                    if (!audioState.hasActiveAudio ||
+                        _isPlayingItemVisible(
+                          state,
+                          audioState.currentlyPlayingUrl,
+                        )) {
+                      return const SizedBox.shrink();
+                    }
+                    return MiniAudioPlayerBar(
+                      onTap: () => context
+                          .read<AudioPlayerCubit>()
+                          .requestNavigateToPlayer(),
+                    );
+                  },
+                ),
+              ],
             ),
           ],
         );
@@ -144,7 +177,7 @@ class _RadioViewState extends State<_RadioView> {
         child: CircularProgressIndicator(color: ColorsManager.gold),
       );
     }
-    final channels = state.filteredRadioChannels;
+    final channels = state.visibleRadioChannels;
     if (channels.isEmpty) {
       return Center(
         child: Text(
@@ -155,14 +188,42 @@ class _RadioViewState extends State<_RadioView> {
         ),
       );
     }
-    return ListView.separated(
-      physics: const BouncingScrollPhysics(),
-      itemBuilder: (context, index) => AudioPlayerWidget(
-        name: channels[index].name,
-        url: channels[index].url,
+    final bool hasMore = state.hasMoreRadios;
+    return NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        if (hasMore &&
+            notification.metrics.pixels >=
+                notification.metrics.maxScrollExtent - 200) {
+          context.read<RadioCubit>().loadMoreRadios();
+        }
+        return false;
+      },
+      child: ListView.separated(
+        physics: const BouncingScrollPhysics(),
+        itemBuilder: (context, index) {
+          if (index == channels.length) {
+            return const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16),
+              child: Center(
+                child: SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(
+                    color: ColorsManager.gold,
+                    strokeWidth: 2.5,
+                  ),
+                ),
+              ),
+            );
+          }
+          return AudioPlayerWidget(
+            name: channels[index].name,
+            url: channels[index].url,
+          );
+        },
+        separatorBuilder: (context, index) => const SizedBox(height: 16),
+        itemCount: channels.length + (hasMore ? 1 : 0),
       ),
-      separatorBuilder: (context, index) => const SizedBox(height: 16),
-      itemCount: channels.length,
     );
   }
 
@@ -252,7 +313,8 @@ class _RadioViewState extends State<_RadioView> {
     }
 
     final selectedSura = state.selectedSura!;
-    final reciters = state.filteredReciters;
+    final reciters = state.visibleReciters;
+    final bool hasMoreReciters = state.hasMoreReciters;
     return Column(
       children: [
         Row(
@@ -294,23 +356,51 @@ class _RadioViewState extends State<_RadioView> {
                         ),
                       ),
                     )
-                  : ListView.separated(
-                      physics: const BouncingScrollPhysics(),
-                      itemCount: reciters.length,
-                      separatorBuilder: (context, index) =>
-                          const SizedBox(height: 16),
-                      itemBuilder: (context, index) {
-                        final reciter = reciters[index];
-                        final int suraNum =
-                            int.tryParse(selectedSura.suraIndex) ?? 1;
-                        final String suraAudioUrl =
-                            reciter.getSuraAudioUrl(suraNum);
-
-                        return AudioPlayerWidget(
-                          name: "${reciter.name} - ${selectedSura.suraNameAr}",
-                          url: suraAudioUrl,
-                        );
+                  : NotificationListener<ScrollNotification>(
+                      onNotification: (notification) {
+                        if (hasMoreReciters &&
+                            notification.metrics.pixels >=
+                                notification.metrics.maxScrollExtent - 200) {
+                          context.read<RadioCubit>().loadMoreReciters();
+                        }
+                        return false;
                       },
+                      child: ListView.separated(
+                        physics: const BouncingScrollPhysics(),
+                        itemCount:
+                            reciters.length + (hasMoreReciters ? 1 : 0),
+                        separatorBuilder: (context, index) =>
+                            const SizedBox(height: 16),
+                        itemBuilder: (context, index) {
+                          if (index == reciters.length) {
+                            return const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 16),
+                              child: Center(
+                                child: SizedBox(
+                                  width: 24,
+                                  height: 24,
+                                  child: CircularProgressIndicator(
+                                    color: ColorsManager.gold,
+                                    strokeWidth: 2.5,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }
+                          final reciter = reciters[index];
+                          final int suraNum =
+                              int.tryParse(selectedSura.suraIndex) ?? 1;
+                          final String suraAudioUrl =
+                              reciter.getSuraAudioUrl(suraNum);
+
+                          return AudioPlayerWidget(
+                            name:
+                                "${reciter.name} - ${selectedSura.suraNameAr}",
+                            url: suraAudioUrl,
+                            sura: selectedSura,
+                          );
+                        },
+                      ),
                     ),
         ),
       ],

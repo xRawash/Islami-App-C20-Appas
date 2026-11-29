@@ -7,8 +7,12 @@ import 'package:quran_app_abbas/features/main_layout/presentation/cubit/main_lay
 import 'package:quran_app_abbas/features/main_layout/presentation/cubit/main_layout_state.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/hadith/presentation/pages/hadith.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/quran/presentation/pages/quran.dart';
+import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/audio_player_cubit.dart';
+import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/audio_player_state.dart';
+import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/radio_cubit.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/pages/radio.dart'
     as my_radio;
+import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/widgets/mini_audio_player_bar.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/sebha/presentation/pages/sebha.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/time/presentation/pages/time.dart';
 
@@ -25,29 +29,54 @@ class MainLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<MainLayoutCubit>(),
-      child: BlocBuilder<MainLayoutCubit, MainLayoutState>(
-        builder: (context, state) {
-          return Scaffold(
-            body: _tabs[state.selectedIndex],
-            bottomNavigationBar: BottomNavigationBar(
-              currentIndex: state.selectedIndex,
-              onTap: (index) => context.read<MainLayoutCubit>().changeTab(index),
-              items: [
-                for (int i = 0; i < state.navTabs.length; i++)
-                  BottomNavigationBarItem(
-                    icon: _buildIcon(
-                      context: context,
-                      icon: state.navTabs[i].iconPath,
-                      isSelected: state.selectedIndex == i,
-                    ),
-                    label: state.navTabs[i].label,
-                  ),
-              ],
-            ),
-          );
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => getIt<MainLayoutCubit>()),
+        BlocProvider(create: (_) => getIt<RadioCubit>()),
+      ],
+      child: BlocListener<AudioPlayerCubit, AudioPlayerState>(
+        listenWhen: (previous, current) =>
+            previous.navigationRequestId != current.navigationRequestId,
+        listener: (context, audioState) {
+          context
+              .read<RadioCubit>()
+              .openPlayingSource(audioState.currentlyPlayingSura);
+          context.read<MainLayoutCubit>().changeTab(3);
         },
+        child: BlocBuilder<MainLayoutCubit, MainLayoutState>(
+          builder: (context, state) {
+            return Scaffold(
+              body: _tabs[state.selectedIndex],
+              bottomNavigationBar: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (state.selectedIndex != 3)
+                    MiniAudioPlayerBar(
+                      onTap: () => context
+                          .read<AudioPlayerCubit>()
+                          .requestNavigateToPlayer(),
+                    ),
+                  BottomNavigationBar(
+                    currentIndex: state.selectedIndex,
+                    onTap: (index) =>
+                        context.read<MainLayoutCubit>().changeTab(index),
+                    items: [
+                      for (int i = 0; i < state.navTabs.length; i++)
+                        BottomNavigationBarItem(
+                          icon: _buildIcon(
+                            context: context,
+                            icon: state.navTabs[i].iconPath,
+                            isSelected: state.selectedIndex == i,
+                          ),
+                          label: state.navTabs[i].label,
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
