@@ -38,6 +38,8 @@ class ImageAssets {
   static const String radiBg = "${base}radio_bg.png";
   static const String audioOff = "${base}audio_off.png";
   static const String audioOn = "${base}audio_on.png";
+  static const String suraDetailsBg = "${base}sura_details_bg.jpg";
+  static const String hadithDetailsBg = "${base}hadith_details_bg.jpg";
 }
 
 class IconAssets {

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:quran_app_abbas/core/di/injection.dart';
 import 'package:quran_app_abbas/core/sources/assets_manager.dart';
 import 'package:quran_app_abbas/core/sources/colors_manager.dart';
+import 'package:quran_app_abbas/core/widgets/details_reading_scaffold.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/quran/domain/entities/sura_entity.dart';
 import 'package:quran_app_abbas/features/sura_details/presentation/cubit/sura_details_cubit.dart';
 import 'package:quran_app_abbas/features/sura_details/presentation/cubit/sura_details_state.dart';
@@ -31,7 +32,11 @@ class _SuraDetailsView extends StatefulWidget {
 }
 
 class _SuraDetailsViewState extends State<_SuraDetailsView> {
+  static const double _minFontSize = 16;
+  static const double _maxFontSize = 32;
+
   late final PageController _pageController;
+  double _fontSize = 22;
 
   bool get _hasBasmala =>
       widget.sura.suraIndex != "1" && widget.sura.suraIndex != "9";
@@ -56,197 +61,155 @@ class _SuraDetailsViewState extends State<_SuraDetailsView> {
     );
   }
 
+  void _changeFontSize(double delta) {
+    setState(() {
+      _fontSize = (_fontSize + delta).clamp(_minFontSize, _maxFontSize);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final verseStyle = TextStyle(
       color: ColorsManager.gold,
-      fontSize: context.sp(22),
-      height: 1.8,
+      fontSize: context.sp(_fontSize),
+      height: 1.85,
       fontWeight: FontWeight.w500,
     );
 
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.sura.suraNameEn)),
-      body: SafeArea(
-        child: Padding(
-          padding: context.edgeInsets(horizontal: 16, top: 4),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: context.edgeInsets(vertical: 2),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Image.asset(
-                          ImageAssets.imgLeftCorner,
-                          height: context.h(62),
-                        ),
-                        Image.asset(
-                          ImageAssets.imgRightCorner,
-                          height: context.h(62),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      widget.sura.suraNameAr,
-                      style: TextStyle(
-                        color: ColorsManager.gold,
-                        fontSize: context.sp(26),
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
+    return DetailsReadingScaffold(
+      appBarTitle: widget.sura.suraNameEn,
+      headerTitle: widget.sura.suraNameAr,
+      badgeText: "${widget.sura.versesNum} Verses",
+      backgroundAsset: ImageAssets.suraDetailsBg,
+      fontSize: _fontSize,
+      onDecreaseFont:
+          _fontSize > _minFontSize ? () => _changeFontSize(-2) : null,
+      onIncreaseFont:
+          _fontSize < _maxFontSize ? () => _changeFontSize(2) : null,
+      body: BlocBuilder<SuraDetailsCubit, SuraDetailsState>(
+        builder: (context, state) {
+          return switch (state) {
+            SuraDetailsLoading() => const Center(
+                child: CircularProgressIndicator(
+                  color: ColorsManager.gold,
                 ),
               ),
-              context.verticalSpace(6),
-              Expanded(
-                child: BlocBuilder<SuraDetailsCubit, SuraDetailsState>(
-                  builder: (context, state) {
-                    return switch (state) {
-                      SuraDetailsLoading() => const Center(
-                          child: CircularProgressIndicator(
-                            color: ColorsManager.gold,
-                          ),
-                        ),
-                      SuraDetailsError(message: final msg) => Center(
-                          child: Text(
-                            msg,
-                            style: const TextStyle(color: ColorsManager.gold),
-                          ),
-                        ),
-                      SuraDetailsLoaded(
-                        pages: final pages,
-                        currentPage: final currentPage,
-                      ) =>
-                        Column(
-                          children: [
-                            Expanded(
-                              child: Directionality(
-                                textDirection: TextDirection.rtl,
-                                child: PageView.builder(
-                                  controller: _pageController,
-                                  physics: const BouncingScrollPhysics(),
-                                  itemCount: pages.length,
-                                  onPageChanged: (index) => context
-                                      .read<SuraDetailsCubit>()
-                                      .onPageChanged(index),
-                                  itemBuilder: (context, index) {
-                                    return Container(
-                                      margin:
-                                          context.edgeInsets(horizontal: 2),
-                                      padding: context.edgeInsets(all: 20),
-                                      decoration: BoxDecoration(
-                                        borderRadius:
-                                            context.borderRadius(all: 20),
-                                        border: Border.all(
-                                          color: ColorsManager.gold,
-                                          width: 2,
-                                        ),
-                                        color: ColorsManager.black,
-                                      ),
-                                      child: SingleChildScrollView(
-                                        physics: const BouncingScrollPhysics(),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.stretch,
-                                          children: [
-                                            if (_hasBasmala && index == 0) ...[
-                                              Center(
-                                                child: Text(
-                                                  "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
-                                                  textAlign: TextAlign.right,
-                                                  textDirection:
-                                                      TextDirection.rtl,
-                                                  style: verseStyle,
-                                                ),
-                                              ),
-                                              context.verticalSpace(12),
-                                            ],
-                                            Text(
-                                              pages[index],
-                                              textAlign: TextAlign.right,
-                                              textDirection: TextDirection.rtl,
-                                              style: verseStyle,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ),
-                            if (pages.length > 1) ...[
-                              context.verticalSpace(4),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
+            SuraDetailsError(message: final msg) => Center(
+                child: Text(
+                  msg,
+                  style: const TextStyle(color: ColorsManager.gold),
+                ),
+              ),
+            SuraDetailsLoaded(
+              pages: final pages,
+              currentPage: final currentPage,
+            ) =>
+              Column(
+                children: [
+                  Expanded(
+                    child: Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: PageView.builder(
+                        controller: _pageController,
+                        physics: const BouncingScrollPhysics(),
+                        itemCount: pages.length,
+                        onPageChanged: (index) => context
+                            .read<SuraDetailsCubit>()
+                            .onPageChanged(index),
+                        itemBuilder: (context, index) {
+                          return MushafReadingCard(
+                            child: SingleChildScrollView(
+                              physics: const BouncingScrollPhysics(),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  IconButton(
-                                    visualDensity: VisualDensity.compact,
-                                    padding: context.edgeInsets(all: 4),
-                                    onPressed: currentPage < pages.length - 1
-                                        ? () => _goToPage(currentPage + 1)
-                                        : null,
-                                    icon: Icon(
-                                      Icons.chevron_left_rounded,
-                                      color: currentPage < pages.length - 1
-                                          ? ColorsManager.gold
-                                          : ColorsManager.gold
-                                              .withValues(alpha: 0.3),
-                                      size: context.sp(28),
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding:
-                                        context.edgeInsets(horizontal: 12),
-                                    child: Text(
-                                      "${currentPage + 1} / ${pages.length}",
-                                      style: TextStyle(
-                                        color: ColorsManager.gold,
-                                        fontSize: context.sp(16),
-                                        fontWeight: FontWeight.bold,
+                                  if (_hasBasmala && index == 0) ...[
+                                    Center(
+                                      child: Text(
+                                        "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+                                        textAlign: TextAlign.right,
+                                        textDirection: TextDirection.rtl,
+                                        style: verseStyle,
                                       ),
                                     ),
-                                  ),
-                                  IconButton(
-                                    visualDensity: VisualDensity.compact,
-                                    padding: context.edgeInsets(all: 4),
-                                    onPressed: currentPage > 0
-                                        ? () => _goToPage(currentPage - 1)
-                                        : null,
-                                    icon: Icon(
-                                      Icons.chevron_right_rounded,
-                                      color: currentPage > 0
-                                          ? ColorsManager.gold
-                                          : ColorsManager.gold
-                                              .withValues(alpha: 0.3),
-                                      size: context.sp(28),
-                                    ),
+                                    context.verticalSpace(12),
+                                  ],
+                                  Text(
+                                    pages[index],
+                                    textAlign: TextAlign.right,
+                                    textDirection: TextDirection.rtl,
+                                    style: verseStyle,
                                   ),
                                 ],
                               ),
-                            ],
-                          ],
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  if (pages.length > 1) ...[
+                    context.verticalSpace(6),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          padding: context.edgeInsets(all: 4),
+                          onPressed: currentPage < pages.length - 1
+                              ? () => _goToPage(currentPage + 1)
+                              : null,
+                          icon: Icon(
+                            Icons.chevron_left_rounded,
+                            color: currentPage < pages.length - 1
+                                ? ColorsManager.gold
+                                : ColorsManager.gold.withValues(alpha: 0.3),
+                            size: context.sp(28),
+                          ),
                         ),
-                    };
-                  },
-                ),
+                        Container(
+                          padding: context.edgeInsets(
+                            horizontal: 14,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: ColorsManager.black.withValues(alpha: 0.7),
+                            borderRadius: context.borderRadius(all: 20),
+                            border: Border.all(
+                              color: ColorsManager.gold.withValues(alpha: 0.35),
+                              width: 1,
+                            ),
+                          ),
+                          child: Text(
+                            "${currentPage + 1} / ${pages.length}",
+                            style: TextStyle(
+                              color: ColorsManager.gold,
+                              fontSize: context.sp(14),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          padding: context.edgeInsets(all: 4),
+                          onPressed: currentPage > 0
+                              ? () => _goToPage(currentPage - 1)
+                              : null,
+                          icon: Icon(
+                            Icons.chevron_right_rounded,
+                            color: currentPage > 0
+                                ? ColorsManager.gold
+                                : ColorsManager.gold.withValues(alpha: 0.3),
+                            size: context.sp(28),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
               ),
-              context.verticalSpace(4),
-              Image.asset(
-                ImageAssets.imgBottomDecoration,
-                fit: BoxFit.cover,
-                alignment: Alignment.bottomCenter,
-                height: context.h(68),
-                width: double.infinity,
-              ),
-            ],
-          ),
-        ),
+          };
+        },
       ),
     );
   }
