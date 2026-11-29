@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:quran_app_abbas/core/di/injection.dart';
-import 'package:quran_app_abbas/core/sources/colors_manager.dart';
 import 'package:quran_app_abbas/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:quran_app_abbas/features/main_layout/presentation/cubit/main_layout_state.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/widgets/liquid_glass_bottom_bar.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/hadith/presentation/pages/hadith.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/quran/presentation/pages/quran.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/audio_player_cubit.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/audio_player_state.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/radio_cubit.dart';
+import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/radio_state.dart';
 import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/pages/radio.dart'
     as my_radio;
 import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/widgets/mini_audio_player_bar.dart';
@@ -46,31 +47,42 @@ class MainLayout extends StatelessWidget {
         child: BlocBuilder<MainLayoutCubit, MainLayoutState>(
           builder: (context, state) {
             return Scaffold(
-              body: _tabs[state.selectedIndex],
-              bottomNavigationBar: Column(
-                mainAxisSize: MainAxisSize.min,
+              body: Stack(
                 children: [
-                  if (state.selectedIndex != 3)
-                    MiniAudioPlayerBar(
-                      onTap: () => context
-                          .read<AudioPlayerCubit>()
-                          .requestNavigateToPlayer(),
-                    ),
-                  BottomNavigationBar(
-                    currentIndex: state.selectedIndex,
-                    onTap: (index) =>
-                        context.read<MainLayoutCubit>().changeTab(index),
-                    items: [
-                      for (int i = 0; i < state.navTabs.length; i++)
-                        BottomNavigationBarItem(
-                          icon: _buildIcon(
-                            context: context,
-                            icon: state.navTabs[i].iconPath,
-                            isSelected: state.selectedIndex == i,
-                          ),
-                          label: state.navTabs[i].label,
+                  Positioned.fill(child: _tabs[state.selectedIndex]),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        BlocBuilder<AudioPlayerCubit, AudioPlayerState>(
+                          builder: (context, audioState) {
+                            if (!audioState.hasActiveAudio) {
+                              return const SizedBox.shrink();
+                            }
+                            if (state.selectedIndex == 3) {
+                              return BlocBuilder<RadioCubit, RadioState>(
+                                builder: (context, radioState) {
+                                  if (radioState.isPlayingItemVisible(
+                                    audioState.currentlyPlayingUrl,
+                                  )) {
+                                    return const SizedBox.shrink();
+                                  }
+                                  return _buildFloatingMiniPlayer(context);
+                                },
+                              );
+                            }
+                            return _buildFloatingMiniPlayer(context);
+                          },
                         ),
-                    ],
+                        LiquidGlassBottomBar(
+                          tabs: state.navTabs,
+                          selectedIndex: state.selectedIndex,
+                          onTap: (index) =>
+                              context.read<MainLayoutCubit>().changeTab(index),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -81,20 +93,16 @@ class MainLayout extends StatelessWidget {
     );
   }
 
-  Widget _buildIcon({
-    required BuildContext context,
-    required bool isSelected,
-    required String icon,
-  }) {
-    return isSelected
-        ? Container(
-            padding: context.edgeInsets(vertical: 6, horizontal: 20),
-            decoration: BoxDecoration(
-              color: ColorsManager.black.withValues(alpha: 0.5),
-              borderRadius: context.borderRadius(all: 66),
-            ),
-            child: ImageIcon(AssetImage(icon)),
-          )
-        : ImageIcon(AssetImage(icon));
+  Widget _buildFloatingMiniPlayer(BuildContext context) {
+    return Padding(
+      padding: context.edgeInsets(horizontal: 16, bottom: 8),
+      child: ClipRRect(
+        borderRadius: context.borderRadius(all: 16),
+        child: MiniAudioPlayerBar(
+          onTap: () =>
+              context.read<AudioPlayerCubit>().requestNavigateToPlayer(),
+        ),
+      ),
+    );
   }
 }

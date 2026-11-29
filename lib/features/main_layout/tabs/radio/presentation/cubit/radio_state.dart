@@ -81,6 +81,18 @@ class RadioState extends Equatable {
 
   bool get hasMoreReciters => visibleRecitersCount < filteredReciters.length;
 
+  bool isPlayingItemVisible(String? playingUrl) {
+    if (playingUrl == null) return false;
+    if (selectedTabIndex == 0) {
+      return filteredRadioChannels.any((channel) => channel.url == playingUrl);
+    }
+    final sura = selectedSura;
+    if (sura == null) return false;
+    final int suraNum = int.tryParse(sura.suraIndex) ?? 1;
+    return filteredReciters
+        .any((reciter) => reciter.getSuraAudioUrl(suraNum) == playingUrl);
+  }
+
   RadioState copyWith({
     int? selectedTabIndex,
     List<RadioChannelEntity>? radioChannels,

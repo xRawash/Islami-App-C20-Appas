@@ -64,8 +64,10 @@ class _QuranViewState extends State<_QuranView> {
             ),
           ),
           child: SafeArea(
+            bottom: false,
             child: SingleChildScrollView(
               controller: _scrollController,
+              padding: const EdgeInsets.only(bottom: 100),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -92,6 +94,7 @@ class _QuranViewState extends State<_QuranView> {
                   padding: const EdgeInsets.all(8.0),
                   child: MostRecentList(mostRecentSuras: state.mostRecentSuras),
                 ),
+                Center(child: Text("Suras", style: TextStyle(fontSize: 24, color: ColorsManager.ofWhite),),),
                 ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),

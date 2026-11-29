@@ -215,7 +215,12 @@ class _SebhaViewState extends State<_SebhaView> {
                     ),
                   ),
                   Padding(
-                    padding: context.edgeInsets(horizontal: 16, vertical: 12),
+                    padding: EdgeInsets.only(
+                      left: context.w(16),
+                      right: context.w(16),
+                      top: context.h(12),
+                      bottom: context.h(84),
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [

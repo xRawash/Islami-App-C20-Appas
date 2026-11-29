@@ -41,9 +41,10 @@ class Time extends StatelessWidget {
                 height: double.infinity,
               ),
               SafeArea(
+                bottom: false,
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  padding: context.edgeInsets(horizontal: 16, bottom: 16),
+                  padding: context.edgeInsets(horizontal: 16, bottom: 100),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [

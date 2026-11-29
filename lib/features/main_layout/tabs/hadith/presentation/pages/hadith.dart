@@ -18,6 +18,7 @@ class Hadith extends StatelessWidget {
         ),
       ),
       child: SafeArea(
+        bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
