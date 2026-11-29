@@ -22,6 +22,11 @@ class SebhaState extends Equatable {
       currentPageIndex < praises.length &&
       praises[currentPageIndex].isCustom;
 
+  int get currentCount =>
+      (currentPageIndex >= 0 && currentPageIndex < counts.length)
+          ? counts[currentPageIndex]
+          : 0;
+
   SebhaState copyWith({
     List<PraiseEntity>? praises,
     List<int>? counts,

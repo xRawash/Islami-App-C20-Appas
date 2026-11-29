@@ -69,20 +69,26 @@ class _SuraDetailsViewState extends State<_SuraDetailsView> {
       appBar: AppBar(title: Text(widget.sura.suraNameEn)),
       body: SafeArea(
         child: Padding(
-          padding: context.edgeInsets(horizontal: 16, top: 8),
+          padding: context.edgeInsets(horizontal: 16, top: 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
-                padding: context.edgeInsets(vertical: 8),
+                padding: context.edgeInsets(vertical: 2),
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Image.asset(ImageAssets.imgLeftCorner),
-                        Image.asset(ImageAssets.imgRightCorner),
+                        Image.asset(
+                          ImageAssets.imgLeftCorner,
+                          height: context.h(62),
+                        ),
+                        Image.asset(
+                          ImageAssets.imgRightCorner,
+                          height: context.h(62),
+                        ),
                       ],
                     ),
                     Text(
@@ -96,7 +102,7 @@ class _SuraDetailsViewState extends State<_SuraDetailsView> {
                   ],
                 ),
               ),
-              context.verticalSpace(12),
+              context.verticalSpace(6),
               Expanded(
                 child: BlocBuilder<SuraDetailsCubit, SuraDetailsState>(
                   builder: (context, state) {
@@ -175,11 +181,13 @@ class _SuraDetailsViewState extends State<_SuraDetailsView> {
                               ),
                             ),
                             if (pages.length > 1) ...[
-                              context.verticalSpace(8),
+                              context.verticalSpace(4),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   IconButton(
+                                    visualDensity: VisualDensity.compact,
+                                    padding: context.edgeInsets(all: 4),
                                     onPressed: currentPage < pages.length - 1
                                         ? () => _goToPage(currentPage + 1)
                                         : null,
@@ -205,6 +213,8 @@ class _SuraDetailsViewState extends State<_SuraDetailsView> {
                                     ),
                                   ),
                                   IconButton(
+                                    visualDensity: VisualDensity.compact,
+                                    padding: context.edgeInsets(all: 4),
                                     onPressed: currentPage > 0
                                         ? () => _goToPage(currentPage - 1)
                                         : null,
@@ -226,10 +236,12 @@ class _SuraDetailsViewState extends State<_SuraDetailsView> {
                   },
                 ),
               ),
-              context.verticalSpace(8),
+              context.verticalSpace(4),
               Image.asset(
                 ImageAssets.imgBottomDecoration,
                 fit: BoxFit.cover,
+                alignment: Alignment.bottomCenter,
+                height: context.h(68),
                 width: double.infinity,
               ),
             ],

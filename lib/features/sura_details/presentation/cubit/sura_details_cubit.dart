@@ -5,7 +5,7 @@ import 'package:quran_app_abbas/features/sura_details/presentation/cubit/sura_de
 
 @injectable
 class SuraDetailsCubit extends Cubit<SuraDetailsState> {
-  static const int _maxCharsPerPage = 650;
+  static const int _maxCharsPerPage = 950;
 
   final LoadSuraVersesUseCase _loadSuraVersesUseCase;
 

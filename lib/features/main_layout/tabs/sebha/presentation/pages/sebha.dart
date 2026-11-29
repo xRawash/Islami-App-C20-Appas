@@ -219,28 +219,60 @@ class _SebhaViewState extends State<_SebhaView> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        if (state.canDeleteCurrent)
-                          IconButton(
-                            onPressed: () => _confirmDeletePraise(
-                              context,
-                              state.praises[state.currentPageIndex].text,
-                            ),
-                            tooltip: "Delete custom praise",
-                            style: IconButton.styleFrom(
-                              backgroundColor:
-                                  ColorsManager.black.withValues(alpha: 0.6),
-                              side: const BorderSide(
-                                color: Colors.redAccent,
-                                width: 1.5,
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              onPressed: state.currentCount > 0
+                                  ? () => context
+                                      .read<SebhaCubit>()
+                                      .resetCurrentCount()
+                                  : null,
+                              tooltip: "Reset counter",
+                              style: IconButton.styleFrom(
+                                backgroundColor:
+                                    ColorsManager.black.withValues(alpha: 0.6),
+                                disabledBackgroundColor:
+                                    ColorsManager.black.withValues(alpha: 0.3),
+                                side: BorderSide(
+                                  color: state.currentCount > 0
+                                      ? ColorsManager.gold
+                                      : ColorsManager.gold
+                                          .withValues(alpha: 0.35),
+                                  width: 1.5,
+                                ),
+                              ),
+                              icon: Icon(
+                                Icons.refresh_rounded,
+                                color: state.currentCount > 0
+                                    ? ColorsManager.gold
+                                    : ColorsManager.gold.withValues(alpha: 0.4),
                               ),
                             ),
-                            icon: const Icon(
-                              Icons.delete_outline_rounded,
-                              color: Colors.redAccent,
-                            ),
-                          )
-                        else
-                          const SizedBox(width: 48),
+                            if (state.canDeleteCurrent) ...[
+                              context.horizontalSpace(8),
+                              IconButton(
+                                onPressed: () => _confirmDeletePraise(
+                                  context,
+                                  state.praises[state.currentPageIndex].text,
+                                ),
+                                tooltip: "Delete custom praise",
+                                style: IconButton.styleFrom(
+                                  backgroundColor: ColorsManager.black
+                                      .withValues(alpha: 0.6),
+                                  side: const BorderSide(
+                                    color: Colors.redAccent,
+                                    width: 1.5,
+                                  ),
+                                ),
+                                icon: const Icon(
+                                  Icons.delete_outline_rounded,
+                                  color: Colors.redAccent,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
                         if (state.praises.isNotEmpty)
                           Flexible(
                             child: SmoothPageIndicator(

@@ -8,7 +8,7 @@ import 'package:quran_app_abbas/features/main_layout/tabs/sebha/presentation/cub
 
 @injectable
 class SebhaCubit extends Cubit<SebhaState> {
-  static const int _maxCount = 33;
+  static const int _beadsPerRotation = 30;
 
   final GetPraisesUseCase _getPraisesUseCase;
   final AddPraiseUseCase _addPraiseUseCase;
@@ -35,25 +35,29 @@ class SebhaCubit extends Cubit<SebhaState> {
   void tapSebha() {
     if (state.praises.isEmpty) return;
 
-    final double nextTurns = state.turns + (1 / _maxCount);
+    final double nextTurns = state.turns + (1 / _beadsPerRotation);
     final List<int> nextCounts = List<int>.from(state.counts);
     nextCounts[state.currentPageIndex]++;
-
-    int nextPageIndex = state.currentPageIndex;
-    bool shouldAnimate = false;
-
-    if (nextCounts[state.currentPageIndex] >= _maxCount) {
-      nextCounts[state.currentPageIndex] = 0;
-      nextPageIndex = (state.currentPageIndex + 1) % state.praises.length;
-      shouldAnimate = true;
-    }
 
     emit(
       state.copyWith(
         turns: nextTurns,
         counts: nextCounts,
-        currentPageIndex: nextPageIndex,
-        shouldAnimatePage: shouldAnimate,
+      ),
+    );
+  }
+
+  void resetCurrentCount() {
+    if (state.praises.isEmpty || state.currentCount == 0) return;
+
+    final List<int> nextCounts = List<int>.from(state.counts);
+    nextCounts[state.currentPageIndex] = 0;
+
+    emit(
+      state.copyWith(
+        counts: nextCounts,
+        turns: 0,
+        shouldAnimatePage: false,
       ),
     );
   }
