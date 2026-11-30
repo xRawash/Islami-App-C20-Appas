@@ -1,7 +1,8 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 
 extension ContextExtension on BuildContext {
- double get getWidth=> MediaQuery.sizeOf(this).width;
+  double get getWidth => ScreenUtilPlus().screenWidth;
 
- double get getHeight => MediaQuery.sizeOf(this).height;
+  double get getHeight => ScreenUtilPlus().screenHeight;
 }
