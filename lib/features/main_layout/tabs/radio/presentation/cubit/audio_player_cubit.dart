@@ -54,6 +54,7 @@ class AudioPlayerCubit extends Cubit<AudioPlayerState> {
     required String url,
     required String title,
     SuraEntity? sura,
+    String? reciterName,
   }) async {
     if (state.currentlyPlayingUrl == url &&
         state.playerState == PlayerState.playing) {
@@ -67,6 +68,7 @@ class AudioPlayerCubit extends Cubit<AudioPlayerState> {
           currentlyPlayingUrl: url,
           currentlyPlayingTitle: title,
           currentlyPlayingSura: sura,
+          currentlyPlayingReciterName: reciterName,
           clearSura: sura == null,
           isMuted: false,
           position: Duration.zero,

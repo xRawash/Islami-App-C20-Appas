@@ -39,9 +39,10 @@ class MainLayout extends StatelessWidget {
         listenWhen: (previous, current) =>
             previous.navigationRequestId != current.navigationRequestId,
         listener: (context, audioState) {
-          context
-              .read<RadioCubit>()
-              .openPlayingSource(audioState.currentlyPlayingSura);
+          context.read<RadioCubit>().openPlayingSource(
+                audioState.currentlyPlayingSura,
+                reciterName: audioState.currentlyPlayingReciterName,
+              );
           context.read<MainLayoutCubit>().changeTab(3);
         },
         child: BlocBuilder<MainLayoutCubit, MainLayoutState>(

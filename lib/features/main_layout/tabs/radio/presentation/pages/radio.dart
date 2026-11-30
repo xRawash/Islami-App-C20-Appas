@@ -30,8 +30,11 @@ class _RadioViewState extends State<_RadioView> {
   @override
   void initState() {
     super.initState();
-    _searchController = TextEditingController();
-    context.read<RadioCubit>().ensureInitialized();
+    final radioCubit = context.read<RadioCubit>();
+    _searchController = TextEditingController(
+      text: radioCubit.state.searchQuery,
+    );
+    radioCubit.ensureInitialized();
   }
 
   @override
@@ -40,9 +43,12 @@ class _RadioViewState extends State<_RadioView> {
     super.dispose();
   }
 
-  void _clearSearchField() {
-    if (_searchController.text.isNotEmpty) {
-      _searchController.clear();
+  void _syncSearchField(String query) {
+    if (_searchController.text != query) {
+      _searchController.value = TextEditingValue(
+        text: query,
+        selection: TextSelection.collapsed(offset: query.length),
+      );
     }
   }
 
@@ -56,10 +62,11 @@ class _RadioViewState extends State<_RadioView> {
   Widget build(BuildContext context) {
     return BlocConsumer<RadioCubit, RadioState>(
       listenWhen: (previous, current) =>
+          previous.searchQuery != current.searchQuery ||
           previous.selectedTabIndex != current.selectedTabIndex ||
           previous.selectedSura != current.selectedSura,
       listener: (context, state) {
-        _clearSearchField();
+        _syncSearchField(state.searchQuery);
       },
       builder: (context, state) {
         return Stack(
@@ -103,7 +110,7 @@ class _RadioViewState extends State<_RadioView> {
                         suffixIcon: state.searchQuery.isNotEmpty
                             ? IconButton(
                                 onPressed: () {
-                                  _clearSearchField();
+                                  _syncSearchField('');
                                   context
                                       .read<RadioCubit>()
                                       .updateSearchQuery('');
@@ -362,6 +369,7 @@ class _RadioViewState extends State<_RadioView> {
                                 "${reciter.name} - ${selectedSura.suraNameAr}",
                             url: suraAudioUrl,
                             sura: selectedSura,
+                            reciterName: reciter.name,
                           );
                         },
                       ),

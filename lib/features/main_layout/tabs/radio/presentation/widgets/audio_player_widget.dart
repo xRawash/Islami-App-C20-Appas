@@ -14,11 +14,13 @@ class AudioPlayerWidget extends StatelessWidget {
     required this.name,
     required this.url,
     this.sura,
+    this.reciterName,
   });
 
   final String name;
   final String url;
   final SuraEntity? sura;
+  final String? reciterName;
 
   @override
   Widget build(BuildContext context) {
@@ -85,6 +87,7 @@ class AudioPlayerWidget extends StatelessWidget {
                                 url: url,
                                 title: name,
                                 sura: sura,
+                                reciterName: reciterName,
                               );
                         },
                         icon: Icon(
