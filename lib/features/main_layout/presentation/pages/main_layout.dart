@@ -5,17 +5,17 @@ import 'package:quran_app_abbas/core/di/injection.dart';
 import 'package:quran_app_abbas/features/main_layout/presentation/cubit/main_layout_cubit.dart';
 import 'package:quran_app_abbas/features/main_layout/presentation/cubit/main_layout_state.dart';
 import 'package:quran_app_abbas/features/main_layout/presentation/widgets/liquid_glass_bottom_bar.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/hadith/presentation/pages/hadith.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/quran/presentation/pages/quran.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/audio_player_cubit.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/audio_player_state.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/radio_cubit.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/radio_state.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/pages/radio.dart'
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/hadith/presentation/pages/hadith.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/quran/presentation/pages/quran.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/radio/presentation/cubit/audio_player_cubit.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/radio/presentation/cubit/audio_player_state.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/radio/presentation/cubit/radio_cubit.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/radio/presentation/cubit/radio_state.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/radio/presentation/pages/radio.dart'
     as my_radio;
-import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/widgets/mini_audio_player_bar.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/sebha/presentation/pages/sebha.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/time/presentation/pages/time.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/radio/presentation/widgets/mini_audio_player_bar.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/sebha/presentation/pages/sebha.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/time/presentation/pages/time.dart';
 
 class MainLayout extends StatelessWidget {
   const MainLayout({super.key});

@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran_app_abbas/features/main_layout/presentation/pages/main_layout.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/hadith/presentation/pages/hadith_details_screen.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/audio_player_cubit.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/widgets/mini_audio_player_bar.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/time/presentation/pages/azkar_screen.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/hadith/presentation/pages/hadith_details_screen.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/radio/presentation/cubit/audio_player_cubit.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/radio/presentation/widgets/mini_audio_player_bar.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/time/presentation/pages/azkar_screen.dart';
 import 'package:quran_app_abbas/features/onboarding_screen/presentation/pages/onboarding_screen.dart';
 import 'package:quran_app_abbas/features/sura_details/presentation/pages/sura_details_screen.dart';
 
