@@ -6,6 +6,7 @@ class AudioPlayerState extends Equatable {
   final String? currentlyPlayingUrl;
   final String? currentlyPlayingTitle;
   final SuraEntity? currentlyPlayingSura;
+  final String? currentlyPlayingReciterName;
   final PlayerState playerState;
   final bool isMuted;
   final Duration position;
@@ -16,6 +17,7 @@ class AudioPlayerState extends Equatable {
     this.currentlyPlayingUrl,
     this.currentlyPlayingTitle,
     this.currentlyPlayingSura,
+    this.currentlyPlayingReciterName,
     this.playerState = PlayerState.stopped,
     this.isMuted = false,
     this.position = Duration.zero,
@@ -36,6 +38,7 @@ class AudioPlayerState extends Equatable {
     String? currentlyPlayingUrl,
     String? currentlyPlayingTitle,
     SuraEntity? currentlyPlayingSura,
+    String? currentlyPlayingReciterName,
     bool clearUrl = false,
     bool clearSura = false,
     PlayerState? playerState,
@@ -53,6 +56,9 @@ class AudioPlayerState extends Equatable {
       currentlyPlayingSura: (clearUrl || clearSura)
           ? null
           : (currentlyPlayingSura ?? this.currentlyPlayingSura),
+      currentlyPlayingReciterName: (clearUrl || clearSura)
+          ? null
+          : (currentlyPlayingReciterName ?? this.currentlyPlayingReciterName),
       playerState: playerState ?? this.playerState,
       isMuted: isMuted ?? this.isMuted,
       position: position ?? this.position,
@@ -66,6 +72,7 @@ class AudioPlayerState extends Equatable {
         currentlyPlayingUrl,
         currentlyPlayingTitle,
         currentlyPlayingSura,
+        currentlyPlayingReciterName,
         playerState,
         isMuted,
         position,

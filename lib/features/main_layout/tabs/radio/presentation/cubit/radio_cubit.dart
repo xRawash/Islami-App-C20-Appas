@@ -100,7 +100,10 @@ class RadioCubit extends Cubit<RadioState> {
     );
   }
 
-  Future<void> selectSura(SuraEntity sura) async {
+  Future<void> selectSura(
+    SuraEntity sura, {
+    String initialSearchQuery = '',
+  }) async {
     final suraNum = int.tryParse(sura.suraIndex) ?? 1;
     final cached = _recitersCache[suraNum];
     if (cached != null) {
@@ -111,7 +114,7 @@ class RadioCubit extends Cubit<RadioState> {
           isRecitersLoading: false,
           visibleRecitersCount: RadioState.pageSize,
           isLoadingMoreReciters: false,
-          searchQuery: '',
+          searchQuery: initialSearchQuery,
         ),
       );
       return;
@@ -123,7 +126,7 @@ class RadioCubit extends Cubit<RadioState> {
         isRecitersLoading: true,
         visibleRecitersCount: RadioState.pageSize,
         isLoadingMoreReciters: false,
-        searchQuery: '',
+        searchQuery: initialSearchQuery,
       ),
     );
     final result = await _getRecitersForSuraUseCase(suraNum);
@@ -158,7 +161,10 @@ class RadioCubit extends Cubit<RadioState> {
     );
   }
 
-  Future<void> openPlayingSource(SuraEntity? playingSura) async {
+  Future<void> openPlayingSource(
+    SuraEntity? playingSura, {
+    String? reciterName,
+  }) async {
     if (state.suras.isEmpty) {
       final suras = _getSurasUseCase(const NoParams());
       emit(state.copyWith(suras: suras));
@@ -176,13 +182,20 @@ class RadioCubit extends Cubit<RadioState> {
       return;
     }
 
+    final targetQuery = reciterName ?? '';
     if (state.selectedSura?.suraIndex == playingSura.suraIndex &&
         state.recitersForSura.isNotEmpty) {
-      emit(state.copyWith(selectedTabIndex: 1, searchQuery: ''));
+      emit(
+        state.copyWith(
+          selectedTabIndex: 1,
+          searchQuery: targetQuery,
+          visibleRecitersCount: RadioState.pageSize,
+        ),
+      );
       return;
     }
 
-    emit(state.copyWith(selectedTabIndex: 1, searchQuery: ''));
-    await selectSura(playingSura);
+    emit(state.copyWith(selectedTabIndex: 1, searchQuery: targetQuery));
+    await selectSura(playingSura, initialSearchQuery: targetQuery);
   }
 }
