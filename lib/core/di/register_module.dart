@@ -3,7 +3,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
 import 'package:injectable/injectable.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/radio/data/datasources/islami_audio_handler.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/radio/data/datasources/islami_audio_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 @module

@@ -5,7 +5,7 @@ import 'package:quran_app_abbas/core/di/injection.dart';
 import 'package:quran_app_abbas/core/sources/assets_manager.dart';
 import 'package:quran_app_abbas/core/sources/colors_manager.dart';
 import 'package:quran_app_abbas/core/widgets/details_reading_scaffold.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/quran/domain/entities/sura_entity.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/quran/domain/entities/sura_entity.dart';
 import 'package:quran_app_abbas/features/sura_details/presentation/cubit/sura_details_cubit.dart';
 import 'package:quran_app_abbas/features/sura_details/presentation/cubit/sura_details_state.dart';
 

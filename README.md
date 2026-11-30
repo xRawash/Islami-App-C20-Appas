@@ -23,7 +23,7 @@ A full-featured Islamic companion mobile application built with **Flutter**, **C
   - Stream live Quran radio channels or listen to Sura recitations from multiple reciters (`mp3quran.net` API).
   - **Background audio playback** with lock-screen & notification controls (`audio_service` + `audioplayers`).
   - Interactive **seek bar + elapsed/remaining time** for finite tracks and **mute/unmute** toggle.
-  - **Global floating `MiniAudioPlayerBar`** visible across all tabs, detail screens, and non-active Radio sub-views — tap to jump straight back to the playing station or reciter.
+  - **Global floating `MiniAudioPlayerBar`** visible across all tabs, detail screens, and non-active Radio sub-views — tap to jump straight back to the playing station or reciter (pre-filling the reciter search field to highlight the active reciter), with notification center playback tracker synced across track switches.
   - **Lazy loading & caching:** Radio channels load lazily on first tab visit, reciters are cached per Sura in memory, and both lists paginate on scroll.
 - **Prayer Times & Azkar**
   - Location-based daily prayer times (`geolocator`) with a live countdown to the next prayer.
@@ -89,12 +89,14 @@ lib/
     ├── onboarding_screen/      # First-launch onboarding
     ├── sura_details/           # Paginated RTL Quran reader
     └── main_layout/            # Shell + LiquidGlassBottomBar
-        └── tabs/
-            ├── quran/          # Suras list, search, most recent
-            ├── hadith/         # Hadith carousel & details
-            ├── sebha/          # Unlimited Tasbeeh counter & custom praises
-            ├── radio/          # Live radio, reciters, background audio & mini player
-            └── time/           # Prayer times, notifications & Azkar
+        └── presentation/
+            └── pages/
+                └── tabs/
+                    ├── quran/  # Suras list, search, most recent
+                    ├── hadith/ # Hadith carousel & details
+                    ├── sebha/  # Unlimited Tasbeeh counter & custom praises
+                    ├── radio/  # Live radio, reciters, background audio & mini player
+                    └── time/   # Prayer times, notifications & Azkar
 ```
 
 ---

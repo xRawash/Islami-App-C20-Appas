@@ -4,7 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:quran_app_abbas/config/theme/theme_manager.dart';
 import 'package:quran_app_abbas/core/di/injection.dart';
 import 'package:quran_app_abbas/core/sources/routes_manager.dart';
-import 'package:quran_app_abbas/features/main_layout/tabs/radio/presentation/cubit/audio_player_cubit.dart';
+import 'package:quran_app_abbas/features/main_layout/presentation/pages/tabs/radio/presentation/cubit/audio_player_cubit.dart';
 import 'package:quran_app_abbas/features/splash_animation/presentation/pages/splash_screen.dart';
 
 void main() async {

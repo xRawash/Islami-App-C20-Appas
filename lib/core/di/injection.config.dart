@@ -27,86 +27,86 @@ import '../../features/main_layout/domain/usecases/get_nav_tabs_usecase.dart'
     as _i512;
 import '../../features/main_layout/presentation/cubit/main_layout_cubit.dart'
     as _i476;
-import '../../features/main_layout/tabs/hadith/data/datasources/hadith_local_datasource.dart'
+import '../../features/main_layout/presentation/pages/tabs/hadith/data/datasources/hadith_local_datasource.dart'
+    as _i104;
+import '../../features/main_layout/presentation/pages/tabs/hadith/data/repositories/hadith_repository_impl.dart'
+    as _i710;
+import '../../features/main_layout/presentation/pages/tabs/hadith/domain/repositories/hadith_repository.dart'
+    as _i844;
+import '../../features/main_layout/presentation/pages/tabs/hadith/domain/usecases/load_hadith_usecase.dart'
+    as _i742;
+import '../../features/main_layout/presentation/pages/tabs/hadith/presentation/cubit/hadith_cubit.dart'
+    as _i1029;
+import '../../features/main_layout/presentation/pages/tabs/quran/data/datasources/quran_local_datasource.dart'
+    as _i829;
+import '../../features/main_layout/presentation/pages/tabs/quran/data/repositories/quran_repository_impl.dart'
+    as _i396;
+import '../../features/main_layout/presentation/pages/tabs/quran/domain/repositories/quran_repository.dart'
+    as _i578;
+import '../../features/main_layout/presentation/pages/tabs/quran/domain/usecases/get_most_recent_suras_usecase.dart'
+    as _i3;
+import '../../features/main_layout/presentation/pages/tabs/quran/domain/usecases/get_suras_usecase.dart'
+    as _i338;
+import '../../features/main_layout/presentation/pages/tabs/quran/domain/usecases/save_most_recent_sura_usecase.dart'
+    as _i101;
+import '../../features/main_layout/presentation/pages/tabs/quran/presentation/cubit/quran_cubit.dart'
+    as _i483;
+import '../../features/main_layout/presentation/pages/tabs/radio/data/datasources/islami_audio_handler.dart'
+    as _i985;
+import '../../features/main_layout/presentation/pages/tabs/radio/data/datasources/radio_remote_datasource.dart'
     as _i978;
-import '../../features/main_layout/tabs/hadith/data/repositories/hadith_repository_impl.dart'
-    as _i568;
-import '../../features/main_layout/tabs/hadith/domain/repositories/hadith_repository.dart'
+import '../../features/main_layout/presentation/pages/tabs/radio/data/repositories/radio_repository_impl.dart'
+    as _i548;
+import '../../features/main_layout/presentation/pages/tabs/radio/domain/repositories/radio_repository.dart'
+    as _i144;
+import '../../features/main_layout/presentation/pages/tabs/radio/domain/usecases/get_radio_channels_usecase.dart'
+    as _i148;
+import '../../features/main_layout/presentation/pages/tabs/radio/domain/usecases/get_reciters_for_sura_usecase.dart'
+    as _i554;
+import '../../features/main_layout/presentation/pages/tabs/radio/presentation/cubit/audio_player_cubit.dart'
+    as _i436;
+import '../../features/main_layout/presentation/pages/tabs/radio/presentation/cubit/radio_cubit.dart'
+    as _i831;
+import '../../features/main_layout/presentation/pages/tabs/sebha/data/datasources/sebha_local_datasource.dart'
+    as _i429;
+import '../../features/main_layout/presentation/pages/tabs/sebha/data/repositories/sebha_repository_impl.dart'
+    as _i397;
+import '../../features/main_layout/presentation/pages/tabs/sebha/domain/repositories/sebha_repository.dart'
+    as _i76;
+import '../../features/main_layout/presentation/pages/tabs/sebha/domain/usecases/add_praise_usecase.dart'
+    as _i1002;
+import '../../features/main_layout/presentation/pages/tabs/sebha/domain/usecases/delete_praise_usecase.dart'
+    as _i478;
+import '../../features/main_layout/presentation/pages/tabs/sebha/domain/usecases/get_praises_usecase.dart'
+    as _i98;
+import '../../features/main_layout/presentation/pages/tabs/sebha/presentation/cubit/sebha_cubit.dart'
+    as _i683;
+import '../../features/main_layout/presentation/pages/tabs/time/data/datasources/prayer_notification_datasource.dart'
+    as _i926;
+import '../../features/main_layout/presentation/pages/tabs/time/data/datasources/time_local_datasource.dart'
+    as _i663;
+import '../../features/main_layout/presentation/pages/tabs/time/data/datasources/time_remote_datasource.dart'
+    as _i1056;
+import '../../features/main_layout/presentation/pages/tabs/time/data/repositories/time_repository_impl.dart'
+    as _i442;
+import '../../features/main_layout/presentation/pages/tabs/time/domain/repositories/time_repository.dart'
+    as _i874;
+import '../../features/main_layout/presentation/pages/tabs/time/domain/usecases/get_azkar_categories_usecase.dart'
+    as _i508;
+import '../../features/main_layout/presentation/pages/tabs/time/domain/usecases/get_notifications_muted_usecase.dart'
+    as _i300;
+import '../../features/main_layout/presentation/pages/tabs/time/domain/usecases/get_prayer_times_usecase.dart'
+    as _i894;
+import '../../features/main_layout/presentation/pages/tabs/time/domain/usecases/load_azkar_usecase.dart'
+    as _i927;
+import '../../features/main_layout/presentation/pages/tabs/time/domain/usecases/schedule_prayer_notifications_usecase.dart'
     as _i264;
-import '../../features/main_layout/tabs/hadith/domain/usecases/load_hadith_usecase.dart'
-    as _i277;
-import '../../features/main_layout/tabs/hadith/presentation/cubit/hadith_cubit.dart'
-    as _i238;
-import '../../features/main_layout/tabs/quran/data/datasources/quran_local_datasource.dart'
-    as _i509;
-import '../../features/main_layout/tabs/quran/data/repositories/quran_repository_impl.dart'
-    as _i5;
-import '../../features/main_layout/tabs/quran/domain/repositories/quran_repository.dart'
-    as _i723;
-import '../../features/main_layout/tabs/quran/domain/usecases/get_most_recent_suras_usecase.dart'
-    as _i210;
-import '../../features/main_layout/tabs/quran/domain/usecases/get_suras_usecase.dart'
-    as _i292;
-import '../../features/main_layout/tabs/quran/domain/usecases/save_most_recent_sura_usecase.dart'
-    as _i211;
-import '../../features/main_layout/tabs/quran/presentation/cubit/quran_cubit.dart'
-    as _i1044;
-import '../../features/main_layout/tabs/radio/data/datasources/islami_audio_handler.dart'
-    as _i722;
-import '../../features/main_layout/tabs/radio/data/datasources/radio_remote_datasource.dart'
-    as _i643;
-import '../../features/main_layout/tabs/radio/data/repositories/radio_repository_impl.dart'
-    as _i7;
-import '../../features/main_layout/tabs/radio/domain/repositories/radio_repository.dart'
-    as _i84;
-import '../../features/main_layout/tabs/radio/domain/usecases/get_radio_channels_usecase.dart'
-    as _i605;
-import '../../features/main_layout/tabs/radio/domain/usecases/get_reciters_for_sura_usecase.dart'
-    as _i763;
-import '../../features/main_layout/tabs/radio/presentation/cubit/audio_player_cubit.dart'
-    as _i375;
-import '../../features/main_layout/tabs/radio/presentation/cubit/radio_cubit.dart'
-    as _i725;
-import '../../features/main_layout/tabs/sebha/data/datasources/sebha_local_datasource.dart'
-    as _i850;
-import '../../features/main_layout/tabs/sebha/data/repositories/sebha_repository_impl.dart'
-    as _i208;
-import '../../features/main_layout/tabs/sebha/domain/repositories/sebha_repository.dart'
-    as _i749;
-import '../../features/main_layout/tabs/sebha/domain/usecases/add_praise_usecase.dart'
-    as _i477;
-import '../../features/main_layout/tabs/sebha/domain/usecases/delete_praise_usecase.dart'
-    as _i625;
-import '../../features/main_layout/tabs/sebha/domain/usecases/get_praises_usecase.dart'
-    as _i567;
-import '../../features/main_layout/tabs/sebha/presentation/cubit/sebha_cubit.dart'
-    as _i754;
-import '../../features/main_layout/tabs/time/data/datasources/prayer_notification_datasource.dart'
-    as _i336;
-import '../../features/main_layout/tabs/time/data/datasources/time_local_datasource.dart'
-    as _i220;
-import '../../features/main_layout/tabs/time/data/datasources/time_remote_datasource.dart'
-    as _i1017;
-import '../../features/main_layout/tabs/time/data/repositories/time_repository_impl.dart'
-    as _i417;
-import '../../features/main_layout/tabs/time/domain/repositories/time_repository.dart'
-    as _i550;
-import '../../features/main_layout/tabs/time/domain/usecases/get_azkar_categories_usecase.dart'
-    as _i737;
-import '../../features/main_layout/tabs/time/domain/usecases/get_notifications_muted_usecase.dart'
-    as _i465;
-import '../../features/main_layout/tabs/time/domain/usecases/get_prayer_times_usecase.dart'
-    as _i772;
-import '../../features/main_layout/tabs/time/domain/usecases/load_azkar_usecase.dart'
-    as _i724;
-import '../../features/main_layout/tabs/time/domain/usecases/schedule_prayer_notifications_usecase.dart'
-    as _i403;
-import '../../features/main_layout/tabs/time/domain/usecases/toggle_notifications_muted_usecase.dart'
-    as _i851;
-import '../../features/main_layout/tabs/time/presentation/cubit/azkar_cubit.dart'
-    as _i422;
-import '../../features/main_layout/tabs/time/presentation/cubit/time_cubit.dart'
-    as _i599;
+import '../../features/main_layout/presentation/pages/tabs/time/domain/usecases/toggle_notifications_muted_usecase.dart'
+    as _i812;
+import '../../features/main_layout/presentation/pages/tabs/time/presentation/cubit/azkar_cubit.dart'
+    as _i604;
+import '../../features/main_layout/presentation/pages/tabs/time/presentation/cubit/time_cubit.dart'
+    as _i789;
 import '../../features/onboarding_screen/data/datasources/onboarding_local_datasource.dart'
     as _i679;
 import '../../features/onboarding_screen/data/repositories/onboarding_repository_impl.dart'
@@ -153,7 +153,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => registerModule.prefs,
       preResolve: true,
     );
-    await gh.factoryAsync<_i722.IslamiAudioHandler>(
+    await gh.factoryAsync<_i985.IslamiAudioHandler>(
       () => registerModule.audioHandler,
       preResolve: true,
     );
@@ -161,40 +161,28 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i163.FlutterLocalNotificationsPlugin>(
       () => registerModule.localNotificationsPlugin,
     );
-    gh.lazySingleton<_i978.HadithLocalDataSource>(
-      () => const _i978.HadithLocalDataSourceImpl(),
-    );
     gh.lazySingleton<_i675.SuraDetailsLocalDataSource>(
       () => const _i675.SuraDetailsLocalDataSourceImpl(),
     );
-    gh.lazySingleton<_i264.HadithRepository>(
-      () => _i568.HadithRepositoryImpl(gh<_i978.HadithLocalDataSource>()),
+    gh.lazySingleton<_i104.HadithLocalDataSource>(
+      () => const _i104.HadithLocalDataSourceImpl(),
     );
     gh.lazySingleton<_i869.MainLayoutLocalDataSource>(
       () => const _i869.MainLayoutLocalDataSourceImpl(),
     );
-    gh.lazySingleton<_i643.RadioRemoteDataSource>(
-      () => _i643.RadioRemoteDataSourceImpl(gh<_i519.Client>()),
+    gh.lazySingleton<_i436.AudioPlayerCubit>(
+      () => _i436.AudioPlayerCubit(gh<_i985.IslamiAudioHandler>()),
     );
-    gh.lazySingleton<_i220.TimeLocalDataSource>(
-      () => _i220.TimeLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
+    gh.lazySingleton<_i978.RadioRemoteDataSource>(
+      () => _i978.RadioRemoteDataSourceImpl(gh<_i519.Client>()),
     );
-    gh.lazySingleton<_i375.AudioPlayerCubit>(
-      () => _i375.AudioPlayerCubit(gh<_i722.IslamiAudioHandler>()),
-    );
-    gh.lazySingleton<_i1017.TimeRemoteDataSource>(
-      () => _i1017.TimeRemoteDataSourceImpl(gh<_i519.Client>()),
+    gh.lazySingleton<_i663.TimeLocalDataSource>(
+      () => _i663.TimeLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i999.SuraDetailsRepository>(
       () => _i947.SuraDetailsRepositoryImpl(
         gh<_i675.SuraDetailsLocalDataSource>(),
       ),
-    );
-    gh.lazySingleton<_i277.LoadHadithUseCase>(
-      () => _i277.LoadHadithUseCase(gh<_i264.HadithRepository>()),
-    );
-    gh.lazySingleton<_i850.SebhaLocalDataSource>(
-      () => _i850.SebhaLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i679.OnboardingLocalDataSource>(
       () => _i679.OnboardingLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
@@ -202,8 +190,22 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i499.LoadSuraVersesUseCase>(
       () => _i499.LoadSuraVersesUseCase(gh<_i999.SuraDetailsRepository>()),
     );
-    gh.lazySingleton<_i509.QuranLocalDataSource>(
-      () => _i509.QuranLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
+    gh.lazySingleton<_i844.HadithRepository>(
+      () => _i710.HadithRepositoryImpl(gh<_i104.HadithLocalDataSource>()),
+    );
+    gh.lazySingleton<_i1056.TimeRemoteDataSource>(
+      () => _i1056.TimeRemoteDataSourceImpl(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i926.PrayerNotificationDataSource>(
+      () => _i926.PrayerNotificationDataSourceImpl(
+        gh<_i163.FlutterLocalNotificationsPlugin>(),
+      ),
+    );
+    gh.lazySingleton<_i829.QuranLocalDataSource>(
+      () => _i829.QuranLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
+    );
+    gh.lazySingleton<_i429.SebhaLocalDataSource>(
+      () => _i429.SebhaLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i856.SplashLocalDataSource>(
       () => _i856.SplashLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
@@ -212,10 +214,8 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i348.OnboardingRepositoryImpl(gh<_i679.OnboardingLocalDataSource>()),
     );
-    gh.lazySingleton<_i336.PrayerNotificationDataSource>(
-      () => _i336.PrayerNotificationDataSourceImpl(
-        gh<_i163.FlutterLocalNotificationsPlugin>(),
-      ),
+    gh.lazySingleton<_i578.QuranRepository>(
+      () => _i396.QuranRepositoryImpl(gh<_i829.QuranLocalDataSource>()),
     );
     gh.factory<_i164.SuraDetailsCubit>(
       () => _i164.SuraDetailsCubit(gh<_i499.LoadSuraVersesUseCase>()),
@@ -226,44 +226,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i299.GetOnboardingPagesUseCase>(
       () => _i299.GetOnboardingPagesUseCase(gh<_i561.OnboardingRepository>()),
     );
-    gh.lazySingleton<_i84.RadioRepository>(
-      () => _i7.RadioRepositoryImpl(gh<_i643.RadioRemoteDataSource>()),
-    );
     gh.lazySingleton<_i430.MainLayoutRepository>(
       () =>
           _i241.MainLayoutRepositoryImpl(gh<_i869.MainLayoutLocalDataSource>()),
     );
-    gh.lazySingleton<_i723.QuranRepository>(
-      () => _i5.QuranRepositoryImpl(gh<_i509.QuranLocalDataSource>()),
+    gh.lazySingleton<_i742.LoadHadithUseCase>(
+      () => _i742.LoadHadithUseCase(gh<_i844.HadithRepository>()),
     );
-    gh.lazySingleton<_i550.TimeRepository>(
-      () => _i417.TimeRepositoryImpl(
-        gh<_i1017.TimeRemoteDataSource>(),
-        gh<_i220.TimeLocalDataSource>(),
-        gh<_i336.PrayerNotificationDataSource>(),
-      ),
+    gh.lazySingleton<_i144.RadioRepository>(
+      () => _i548.RadioRepositoryImpl(gh<_i978.RadioRemoteDataSource>()),
     );
-    gh.lazySingleton<_i737.GetAzkarCategoriesUseCase>(
-      () => _i737.GetAzkarCategoriesUseCase(gh<_i550.TimeRepository>()),
-    );
-    gh.lazySingleton<_i465.GetNotificationsMutedUseCase>(
-      () => _i465.GetNotificationsMutedUseCase(gh<_i550.TimeRepository>()),
-    );
-    gh.lazySingleton<_i772.GetPrayerTimesUseCase>(
-      () => _i772.GetPrayerTimesUseCase(gh<_i550.TimeRepository>()),
-    );
-    gh.lazySingleton<_i724.LoadAzkarUseCase>(
-      () => _i724.LoadAzkarUseCase(gh<_i550.TimeRepository>()),
-    );
-    gh.lazySingleton<_i403.SchedulePrayerNotificationsUseCase>(
-      () =>
-          _i403.SchedulePrayerNotificationsUseCase(gh<_i550.TimeRepository>()),
-    );
-    gh.lazySingleton<_i851.ToggleNotificationsMutedUseCase>(
-      () => _i851.ToggleNotificationsMutedUseCase(gh<_i550.TimeRepository>()),
-    );
-    gh.factory<_i238.HadithCubit>(
-      () => _i238.HadithCubit(gh<_i277.LoadHadithUseCase>()),
+    gh.lazySingleton<_i76.SebhaRepository>(
+      () => _i397.SebhaRepositoryImpl(gh<_i429.SebhaLocalDataSource>()),
     );
     gh.factory<_i482.OnboardingCubit>(
       () => _i482.OnboardingCubit(
@@ -271,29 +245,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i962.CompleteOnboardingUseCase>(),
       ),
     );
-    gh.lazySingleton<_i210.GetMostRecentSurasUseCase>(
-      () => _i210.GetMostRecentSurasUseCase(gh<_i723.QuranRepository>()),
-    );
-    gh.lazySingleton<_i292.GetSurasUseCase>(
-      () => _i292.GetSurasUseCase(gh<_i723.QuranRepository>()),
-    );
-    gh.lazySingleton<_i211.SaveMostRecentSuraUseCase>(
-      () => _i211.SaveMostRecentSuraUseCase(gh<_i723.QuranRepository>()),
-    );
     gh.lazySingleton<_i193.SplashRepository>(
       () => _i424.SplashRepositoryImpl(gh<_i856.SplashLocalDataSource>()),
     );
-    gh.factory<_i599.TimeCubit>(
-      () => _i599.TimeCubit(
-        gh<_i772.GetPrayerTimesUseCase>(),
-        gh<_i737.GetAzkarCategoriesUseCase>(),
-        gh<_i465.GetNotificationsMutedUseCase>(),
-        gh<_i851.ToggleNotificationsMutedUseCase>(),
-        gh<_i403.SchedulePrayerNotificationsUseCase>(),
-      ),
-    );
-    gh.lazySingleton<_i749.SebhaRepository>(
-      () => _i208.SebhaRepositoryImpl(gh<_i850.SebhaLocalDataSource>()),
+    gh.factory<_i1029.HadithCubit>(
+      () => _i1029.HadithCubit(gh<_i742.LoadHadithUseCase>()),
     );
     gh.lazySingleton<_i706.CheckOnboardingStatusUseCase>(
       () => _i706.CheckOnboardingStatusUseCase(gh<_i193.SplashRepository>()),
@@ -301,49 +257,93 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i512.GetNavTabsUseCase>(
       () => _i512.GetNavTabsUseCase(gh<_i430.MainLayoutRepository>()),
     );
+    gh.lazySingleton<_i874.TimeRepository>(
+      () => _i442.TimeRepositoryImpl(
+        gh<_i1056.TimeRemoteDataSource>(),
+        gh<_i663.TimeLocalDataSource>(),
+        gh<_i926.PrayerNotificationDataSource>(),
+      ),
+    );
     gh.factory<_i558.SplashCubit>(
       () => _i558.SplashCubit(gh<_i706.CheckOnboardingStatusUseCase>()),
     );
-    gh.lazySingleton<_i605.GetRadioChannelsUseCase>(
-      () => _i605.GetRadioChannelsUseCase(gh<_i84.RadioRepository>()),
+    gh.lazySingleton<_i508.GetAzkarCategoriesUseCase>(
+      () => _i508.GetAzkarCategoriesUseCase(gh<_i874.TimeRepository>()),
     );
-    gh.lazySingleton<_i763.GetRecitersForSuraUseCase>(
-      () => _i763.GetRecitersForSuraUseCase(gh<_i84.RadioRepository>()),
+    gh.lazySingleton<_i300.GetNotificationsMutedUseCase>(
+      () => _i300.GetNotificationsMutedUseCase(gh<_i874.TimeRepository>()),
+    );
+    gh.lazySingleton<_i894.GetPrayerTimesUseCase>(
+      () => _i894.GetPrayerTimesUseCase(gh<_i874.TimeRepository>()),
+    );
+    gh.lazySingleton<_i927.LoadAzkarUseCase>(
+      () => _i927.LoadAzkarUseCase(gh<_i874.TimeRepository>()),
+    );
+    gh.lazySingleton<_i264.SchedulePrayerNotificationsUseCase>(
+      () =>
+          _i264.SchedulePrayerNotificationsUseCase(gh<_i874.TimeRepository>()),
+    );
+    gh.lazySingleton<_i812.ToggleNotificationsMutedUseCase>(
+      () => _i812.ToggleNotificationsMutedUseCase(gh<_i874.TimeRepository>()),
+    );
+    gh.lazySingleton<_i1002.AddPraiseUseCase>(
+      () => _i1002.AddPraiseUseCase(gh<_i76.SebhaRepository>()),
+    );
+    gh.lazySingleton<_i478.DeletePraiseUseCase>(
+      () => _i478.DeletePraiseUseCase(gh<_i76.SebhaRepository>()),
+    );
+    gh.lazySingleton<_i98.GetPraisesUseCase>(
+      () => _i98.GetPraisesUseCase(gh<_i76.SebhaRepository>()),
     );
     gh.factory<_i476.MainLayoutCubit>(
       () => _i476.MainLayoutCubit(gh<_i512.GetNavTabsUseCase>()),
     );
-    gh.lazySingleton<_i477.AddPraiseUseCase>(
-      () => _i477.AddPraiseUseCase(gh<_i749.SebhaRepository>()),
+    gh.lazySingleton<_i3.GetMostRecentSurasUseCase>(
+      () => _i3.GetMostRecentSurasUseCase(gh<_i578.QuranRepository>()),
     );
-    gh.lazySingleton<_i625.DeletePraiseUseCase>(
-      () => _i625.DeletePraiseUseCase(gh<_i749.SebhaRepository>()),
+    gh.lazySingleton<_i338.GetSurasUseCase>(
+      () => _i338.GetSurasUseCase(gh<_i578.QuranRepository>()),
     );
-    gh.lazySingleton<_i567.GetPraisesUseCase>(
-      () => _i567.GetPraisesUseCase(gh<_i749.SebhaRepository>()),
+    gh.lazySingleton<_i101.SaveMostRecentSuraUseCase>(
+      () => _i101.SaveMostRecentSuraUseCase(gh<_i578.QuranRepository>()),
     );
-    gh.factory<_i725.RadioCubit>(
-      () => _i725.RadioCubit(
-        gh<_i605.GetRadioChannelsUseCase>(),
-        gh<_i763.GetRecitersForSuraUseCase>(),
-        gh<_i292.GetSurasUseCase>(),
+    gh.lazySingleton<_i148.GetRadioChannelsUseCase>(
+      () => _i148.GetRadioChannelsUseCase(gh<_i144.RadioRepository>()),
+    );
+    gh.lazySingleton<_i554.GetRecitersForSuraUseCase>(
+      () => _i554.GetRecitersForSuraUseCase(gh<_i144.RadioRepository>()),
+    );
+    gh.factory<_i683.SebhaCubit>(
+      () => _i683.SebhaCubit(
+        gh<_i98.GetPraisesUseCase>(),
+        gh<_i1002.AddPraiseUseCase>(),
+        gh<_i478.DeletePraiseUseCase>(),
       ),
     );
-    gh.factory<_i1044.QuranCubit>(
-      () => _i1044.QuranCubit(
-        gh<_i292.GetSurasUseCase>(),
-        gh<_i210.GetMostRecentSurasUseCase>(),
-        gh<_i211.SaveMostRecentSuraUseCase>(),
+    gh.factory<_i604.AzkarCubit>(
+      () => _i604.AzkarCubit(gh<_i927.LoadAzkarUseCase>()),
+    );
+    gh.factory<_i789.TimeCubit>(
+      () => _i789.TimeCubit(
+        gh<_i894.GetPrayerTimesUseCase>(),
+        gh<_i508.GetAzkarCategoriesUseCase>(),
+        gh<_i300.GetNotificationsMutedUseCase>(),
+        gh<_i812.ToggleNotificationsMutedUseCase>(),
+        gh<_i264.SchedulePrayerNotificationsUseCase>(),
       ),
     );
-    gh.factory<_i422.AzkarCubit>(
-      () => _i422.AzkarCubit(gh<_i724.LoadAzkarUseCase>()),
+    gh.factory<_i483.QuranCubit>(
+      () => _i483.QuranCubit(
+        gh<_i338.GetSurasUseCase>(),
+        gh<_i3.GetMostRecentSurasUseCase>(),
+        gh<_i101.SaveMostRecentSuraUseCase>(),
+      ),
     );
-    gh.factory<_i754.SebhaCubit>(
-      () => _i754.SebhaCubit(
-        gh<_i567.GetPraisesUseCase>(),
-        gh<_i477.AddPraiseUseCase>(),
-        gh<_i625.DeletePraiseUseCase>(),
+    gh.factory<_i831.RadioCubit>(
+      () => _i831.RadioCubit(
+        gh<_i148.GetRadioChannelsUseCase>(),
+        gh<_i554.GetRecitersForSuraUseCase>(),
+        gh<_i338.GetSurasUseCase>(),
       ),
     );
     return this;
