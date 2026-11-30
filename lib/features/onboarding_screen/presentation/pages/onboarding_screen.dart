@@ -103,76 +103,82 @@ class _OnboardingViewState extends State<_OnboardingView> {
                 ),
                 Expanded(
                   child: Padding(
-                    padding: context.edgeInsets(all: 16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    padding: context.edgeInsets(horizontal: 16, vertical: 8),
+                    child: Stack(
+                      alignment: Alignment.center,
                       children: [
-                        selectedIndex != 0
-                            ? TextButton(
-                                onPressed: () {
-                                  _pageController.previousPage(
-                                    duration: const Duration(milliseconds: 300),
-                                    curve: Curves.easeInOut,
-                                  );
-                                },
-                                style: TextButton.styleFrom(
-                                  overlayColor: ColorsManager.white,
-                                ),
-                                child: Text(
-                                  "Back",
-                                  style: Theme.of(context).textTheme.bodyMedium,
-                                ),
-                              )
-                            : const Text(""),
-                        Center(
-                          child: SmoothPageIndicator(
-                            controller: _pageController,
-                            count: pages.length,
-                            onDotClicked: (index) {
-                              _pageController.animateToPage(
-                                index,
-                                duration: const Duration(milliseconds: 300),
-                                curve: Curves.easeInOut,
-                              );
-                            },
-                            effect: WormEffect(
-                              dotHeight: context.h(7),
-                              dotWidth: context.w(7),
-                              dotColor: ColorsManager.ofWhite,
-                              activeDotColor: ColorsManager.gold,
+                        if (selectedIndex != 0)
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton(
+                              onPressed: () {
+                                _pageController.previousPage(
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.easeInOut,
+                                );
+                              },
+                              style: TextButton.styleFrom(
+                                overlayColor: ColorsManager.white,
+                              ),
+                              child: Text(
+                                "Back",
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
                             ),
                           ),
+                        SmoothPageIndicator(
+                          controller: _pageController,
+                          count: pages.length,
+                          onDotClicked: (index) {
+                            _pageController.animateToPage(
+                              index,
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeInOut,
+                            );
+                          },
+                          effect: WormEffect(
+                            dotHeight: context.h(7),
+                            dotWidth: context.w(7),
+                            dotColor: ColorsManager.ofWhite,
+                            activeDotColor: ColorsManager.gold,
+                          ),
                         ),
-                        selectedIndex != pages.length - 1
-                            ? TextButton(
-                                onPressed: () {
-                                  _pageController.nextPage(
-                                    duration: const Duration(milliseconds: 300),
-                                    curve: Curves.easeInOut,
-                                  );
-                                },
-                                style: TextButton.styleFrom(
-                                  overlayColor: ColorsManager.white,
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: selectedIndex != pages.length - 1
+                              ? TextButton(
+                                  onPressed: () {
+                                    _pageController.nextPage(
+                                      duration:
+                                          const Duration(milliseconds: 300),
+                                      curve: Curves.easeInOut,
+                                    );
+                                  },
+                                  style: TextButton.styleFrom(
+                                    overlayColor: ColorsManager.white,
+                                  ),
+                                  child: Text(
+                                    "Next",
+                                    style:
+                                        Theme.of(context).textTheme.bodyMedium,
+                                  ),
+                                )
+                              : TextButton(
+                                  onPressed: () {
+                                    context
+                                        .read<OnboardingCubit>()
+                                        .finishOnboarding();
+                                  },
+                                  style: TextButton.styleFrom(
+                                    overlayColor: ColorsManager.white,
+                                  ),
+                                  child: Text(
+                                    "Finish",
+                                    style:
+                                        Theme.of(context).textTheme.bodyMedium,
+                                  ),
                                 ),
-                                child: Text(
-                                  "Next",
-                                  style: Theme.of(context).textTheme.bodyMedium,
-                                ),
-                              )
-                            : TextButton(
-                                onPressed: () {
-                                  context
-                                      .read<OnboardingCubit>()
-                                      .finishOnboarding();
-                                },
-                                style: TextButton.styleFrom(
-                                  overlayColor: ColorsManager.white,
-                                ),
-                                child: Text(
-                                  "Finish",
-                                  style: Theme.of(context).textTheme.bodyMedium,
-                                ),
-                              ),
+                        ),
                       ],
                     ),
                   ),
